@@ -1,0 +1,99 @@
+.site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 40px;
+    border-top: 1px solid rgba(154, 184, 230, .16);
+    background: url("voidanime_login/background.jpg") center 48% / cover no-repeat;
+    color: #f4f7fc;
+    font-family: "Poppins", "DM Sans", sans-serif;
+}
+
+.site-footer-inner {
+    width: min(1400px, calc(100% - 60px));
+    margin: 0 auto;
+    padding: 30px 0 22px;
+}
+
+.site-footer-top,
+.site-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.site-footer-brand-block p {
+    margin: 9px 0 0;
+    color: rgba(205, 216, 235, .58);
+    font-size: 12px;
+}
+
+.site-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f4f7fc;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    text-decoration: none;
+}
+
+.site-footer-brand > span:last-child > span { color: #fff; }
+
+.site-footer-join {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    color: #f4f4f5;
+    background: rgba(255, 255, 255, .1);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color .2s, background .2s, transform .2s;
+}
+
+.site-footer-join:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, .24);
+    background: rgba(255, 255, 255, .17);
+}
+
+.site-footer-join svg { width: 12px; height: 12px; color: #9ec5ff; }
+
+.site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 23px;
+}
+
+.site-footer-links a {
+    color: rgba(190, 207, 233, .72);
+    font-size: 11px;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.site-footer-links a:hover { color: #fff; }
+
+.site-footer-bottom {
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(190, 207, 233, .11);
+    color: rgba(176, 193, 218, .48);
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .site-footer { margin-top: 28px; }
+    .site-footer-inner { width: calc(100% - 30px); padding: 24px 0 18px; }
+    .site-footer-top { align-items: flex-start; flex-direction: column; gap: 18px; }
+    .site-footer-links { gap: 12px 18px; margin-top: 21px; }
+    .site-footer-bottom { align-items: flex-start; flex-direction: column; gap: 6px; }
+}

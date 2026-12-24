@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HentaiCosmic</title>
+    <meta name="description" content="Discover, browse, and stream hentai on HentaiCosmic.">
+    <meta name="rating" content="adult">
+    <meta property="og:title" content="HentaiCosmic">
+    <meta property="og:description" content="Discover, browse, and stream hentai on HentaiCosmic.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HentaiCosmic">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <meta name="theme-color" content="#080a0f">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="stylesheet" href="style.css?v=20261210-image-shortcut-icons">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="home-spotlight.css?v=20261221-hero-poster">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261210-colored-manga-icons">
+</head>
+
+<body class="home-page">
+
+<aside class="home-side-rail site-side-rail" aria-label="Quick navigation">
+    <a class="home-side-brand" href="index.html" aria-label="HentaiCosmic home"><img class="site-brand-icon" src="../assets/animecosmic-logo-transparent.png" width="27" height="27" alt="" aria-hidden="true"></a>
+    <nav class="home-side-nav" aria-label="Home navigation">
+        <a class="home-side-link is-active" href="index.html" aria-label="Home" aria-current="page" title="Home">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+        </a>
+        <a class="home-side-link" href="trending.html" aria-label="Trending hentai" title="Trending">
+            <i class="fa-solid fa-fire" aria-hidden="true"></i>
+        </a>
+        
+        <a class="home-side-link" href="explore.html" aria-label="Explore" title="Explore">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+        </a>
+        <a class="home-side-link" href="search.html" aria-label="Search hentai" title="Search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </a>
+        <a class="home-side-link" href="../voidanime_profile/continue.html" aria-label="Continue watching" title="Continue watching">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+        </a>
+        
+    </nav>
+    <a class="home-side-link home-side-profile" href="../voidanime_profile/index.html" aria-label="Your profile" title="Profile">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+    </a>
+</aside>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <button class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="#" class="logo">
+            Hentai<span>Cosmic</span>
+        </a>
+
+        <nav class="desktop-nav">
+
+            <a href="#" class="active">Home</a>
+
+            <div class="nav-dropdown">
+                <button>
+                    Genres
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <a href="#" data-genre="Action">Action</a>
+                    <a href="#" data-genre="Adventure">Adventure</a>
+                    <a href="#" data-genre="Comedy">Comedy</a>
+                    <a href="#" data-genre="Drama">Drama</a>
+                    <a href="#" data-genre="Fantasy">Fantasy</a>
+                    <a href="#" data-genre="Horror">Horror</a>
+                    <a href="#" data-genre="Mystery">Mystery</a>
+                    <a href="#" data-genre="Romance">Romance</a>
+                    <a href="#" data-genre="Sci-Fi">Sci-Fi</a>
+                    <a href="#" data-genre="Sports">Sports</a>
+
+                </div>
+            </div>
+
+            <a href="trending.html">Trending</a>
+            <a href="#latest">Latest</a>
+            <a href="#popular">Popular</a>
+
+        </nav>
+
+        <div class="header-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search hentai..."
+                autocomplete="off"
+            >
+
+            <button id="clearSearch">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="search-results" id="searchResults"></div>
+
+        </div>
+
+        <a class="profile-header-link" href="../voidanime_profile/index.html" aria-label="Open profile" title="Profile">
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MOBILE MENU ================= -->
+
+<aside class="mobile-menu" id="mobileMenu">
+
+    <div class="mobile-menu-header">
+
+        <strong>Menu</strong>
+
+        <button id="closeMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+    <a href="#">
+        <i class="fa-solid fa-house"></i>
+        Home
+    </a>
+
+    <a href="trending.html">
+        <i class="fa-solid fa-fire"></i>
+        Trending
+    </a>
+
+    <a href="#latest">
+        <i class="fa-solid fa-clock"></i>
+        Latest
+    </a>
+
+    <a href="#popular">
+        <i class="fa-solid fa-star"></i>
+        Popular
+    </a>
+
+    <a href="../voidanime_profile/index.html">
+        <i class="fa-regular fa-user"></i>
+        Profile
+    </a>
+
+    <div class="mobile-section-title">
+        Genres
+    </div>
+
+    <a href="#" data-genre="Action">Action</a>
+    <a href="#" data-genre="Adventure">Adventure</a>
+    <a href="#" data-genre="Comedy">Comedy</a>
+    <a href="#" data-genre="Drama">Drama</a>
+    <a href="#" data-genre="Fantasy">Fantasy</a>
+    <a href="#" data-genre="Horror">Horror</a>
+    <a href="#" data-genre="Romance">Romance</a>
+
+</aside>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="hero">
+
+    <div class="hero-background" id="heroBackground"></div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-poster" id="heroPoster" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-info">
+
+            <div class="hero-label" id="heroSpotlightLabel">
+                #1 Spotlight
+            </div>
+
+            <h1 id="heroTitle">
+                Loading...
+            </h1>
+
+            <div class="hero-meta">
+                <span id="heroEpisodes" hidden></span>
+                <span id="heroYear" hidden></span>
+                <span id="heroGenrePrimary" hidden></span>
+                <span id="heroGenreSecondary" hidden></span>
+            </div>
+
+            <p id="heroDescription">
+                Loading hentai information...
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn-primary" id="heroWatch" type="button">
+                    <i class="fa-solid fa-play"></i>
+                    Watch Now
+                </button>
+
+                <button class="btn-secondary" id="heroDetails" type="button">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Details
+                </button>
+
+                <button class="hero-list-button" id="heroAddToList" type="button" aria-label="Add to watch list" aria-pressed="false" title="Add to watch list">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+                <span class="hero-list-status" id="heroListStatus" aria-live="polite"></span>
+
+            </div>
+
+        </div>
+
+        <div class="hero-spotlight-controls" id="heroSpotlightControls" role="group" aria-label="Spotlight slides"></div>
+
+    </div>
+
+    <div class="hero-side-controls" role="group" aria-label="Change spotlight slide">
+        <button class="hero-side-control" id="heroPrevious" type="button" aria-label="Previous slide" aria-controls="hero" title="Previous slide">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="hero-side-control" id="heroNext" type="button" aria-label="Next slide" aria-controls="hero" title="Next slide">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container main-content">
+
+    <section class="anime-section" id="filterResultsSection" hidden>
+        <div class="section-header">
+            <div><h2>Filtered Hentai</h2></div>
+        </div>
+        <div class="anime-grid" id="filteredAnimeGrid"></div>
+    </section>
+
+
+    <!-- ================= LATEST ================= -->
+
+    <section class="anime-section" id="latest">
+
+        <div class="section-header">
+
+            <div>
+                <span class="section-small latest-episode-eyebrow">HENTAICOSMIC • NOW STREAMING</span>
+                <h2>
+                    Latest Release
+                </h2>
+            </div>
+
+            <div class="latest-episode-tools">
+                <div class="latest-episode-arrows" aria-label="Latest release pages">
+                    <button type="button" id="latestPrevPage" aria-label="Previous latest releases" disabled>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" id="latestNextPage" aria-label="Next latest releases" disabled>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="latest-episode-notice" id="latestEpisodeNotice" hidden></p>
+
+        <div
+            class="anime-grid latest-episode-grid"
+            id="latestGrid"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+
+    <!-- ================= MOST VIEWED ================= -->
+
+    <section class="anime-section movie-ranking-section" id="topMovies" aria-labelledby="movieRankingTitle">
+        <div class="movie-ranking-layout">
+            <div class="movie-ranking-column">
+                <div class="movie-ranking-header">
+                    <h2 id="movieRankingTitle">Most Viewed</h2>
+                </div>
+                <div class="movie-ranking-glass">
+                    <p class="movie-ranking-status" id="movieRankingStatus" role="status" aria-live="polite">Loading most viewed titles…</p>
+                    <ol class="movie-ranking-list" id="movieRankingList" aria-label="Most viewed hentai" aria-busy="true"></ol>
+                </div>
+            </div>
+            <div class="movie-ranking-right-column">
+                <section class="home-genre-section" aria-labelledby="homeGenreTitle">
+                    <h2 id="homeGenreTitle">Genres</h2>
+                    <nav class="home-genre-glass home-genre-grid" aria-label="Browse hentai by genre">
+                        <a href="search.html?genre=Action">Action</a>
+                        <a href="search.html?genre=Adventure">Adventure</a>
+                        <a href="search.html?genre=Avant%20Garde">Avant Garde</a>
+                        <a href="search.html?genre=Boys%20Love">Boys Love</a>
+                        <a href="search.html?genre=Comedy">Comedy</a>
+                        <a href="search.html?genre=Demons">Demons</a>
+                        <a href="search.html?genre=Drama">Drama</a>
+                        <a href="search.html?genre=Ecchi">Ecchi</a>
+                        <a href="search.html?genre=Erotica">Erotica</a>
+                        <a href="search.html?genre=Fantasy">Fantasy</a>
+                        <a href="search.html?genre=Game">Game</a>
+                        <a href="search.html?genre=Girls%20Love">Girls Love</a>
+                        <a href="search.html?genre=Gourmet">Gourmet</a>
+                        <a href="search.html?genre=Harem">Harem</a>
+                        <a href="search.html?genre=Historical">Historical</a>
+                        <a href="search.html?genre=Horror">Horror</a>
+                        <a href="search.html?genre=Isekai">Isekai</a>
+                        <a href="search.html?genre=Kids">Kids</a>
+                        <a href="search.html?genre=Magic">Magic</a>
+                        <a href="search.html?genre=Martial%20Arts">Martial Arts</a>
+                        <a href="search.html?genre=Mecha">Mecha</a>
+                        <a href="search.html?genre=Military">Military</a>
+                        <a href="search.html?genre=Music">Music</a>
+                        <a href="search.html?genre=Mystery">Mystery</a>
+                        <a href="search.html?genre=Parody">Parody</a>
+                        <a href="search.html?genre=Police">Police</a>
+                        <a href="search.html?genre=Psychological">Psychological</a>
+                        <a href="search.html?genre=Romance">Romance</a>
+                        <a href="search.html?genre=Samurai">Samurai</a>
+                        <a href="search.html?genre=School">School</a>
+                        <a href="search.html?genre=Sci-Fi">Sci-Fi</a>
+                        <a href="search.html?genre=Seinen">Seinen</a>
+                        <a href="search.html?genre=Shoujo">Shoujo</a>
+                        <a href="search.html?genre=Shounen">Shounen</a>
+                        <a href="search.html?genre=Slice%20of%20Life">Slice of Life</a>
+                        <a href="search.html?genre=Sports">Sports</a>
+                        <a href="search.html?genre=Super%20Power">Super Power</a>
+                        <a href="search.html?genre=Supernatural">Supernatural</a>
+                        <a href="search.html?genre=Suspense">Suspense</a>
+                        <a href="search.html?genre=Thriller">Thriller</a>
+                    </nav>
+                </section>
+                <aside class="home-quick-section" aria-labelledby="homeQuickTitle">
+                    <h2 id="homeQuickTitle">Connect &amp; Discover</h2>
+                    <div class="home-quick-actions">
+                        <button class="home-quick-action" id="homeAppInstall" type="button">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i><span>Download app</span>
+                        </button>
+                        <button class="home-quick-action" id="homeRandomAnime" type="button">
+                            <i class="fa-solid fa-shuffle" aria-hidden="true"></i><span>Random hentai</span>
+                        </button>
+                        <a class="home-quick-action" href="../voidanime_about/index.html" aria-label="About HentaiCosmic">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>About us</span>
+                        </a>
+                        <button id="homeMangaCosmic" class="home-quick-action" type="button" aria-label="MangaCosmic">
+                            <img class="home-quick-action-icon" src="assets/mangacosmic-icon.png" width="17" height="17" alt=""><span>MangaCosmic</span>
+                        </button>
+                        <button id="homeMangaCosmicH" class="home-quick-action" type="button" aria-label="MangaCosmicH">
+                            <img class="home-quick-action-icon" src="assets/mangacosmich-icon.png" width="17" height="17" alt=""><span>MangaCosmicH</span>
+                        </button>
+                        <button id="homeHentaiCosmic" class="home-quick-action" type="button" aria-label="HentaiCosmic">
+                            <img class="home-quick-action-icon" src="assets/hentaicosmic-icon.png" width="17" height="17" alt=""><span>HentaiCosmic</span>
+                        </button>
+                    </div>
+                    <p class="home-quick-status" id="homeQuickStatus" role="status" aria-live="polite" hidden></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= POPULAR ================= -->
+
+    <section class="anime-section" id="popular">
+
+        <div class="section-header">
+
+            <div>
+                <span class="section-small">
+                    HIGHEST SCORES ON ANILIST
+                </span>
+
+                <h2>
+                    Top Rated Hentai
+                </h2>
+            </div>
+
+        </div>
+
+        <div
+            class="anime-grid"
+            id="popularGrid"
+        ></div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-top">
+            <div class="site-footer-brand-block">
+                <a class="site-footer-brand" href="index.html" aria-label="HentaiCosmic home">
+                    <span>Hentai<span>Cosmic</span></span>
+                </a>
+                <p>Find your next favorite hentai and make it a good watch night.</p>
+            </div>
+            <a class="site-footer-join" href="../voidanime_login/index.html">
+                <span>Join now</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <nav class="site-footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="../voidanime_about/index.html">About</a>
+            <a href="index.html#trending">Trending</a>
+            <a href="index.html#latest">Latest</a>
+            <a href="index.html#popular">Popular</a>
+            <a href="../voidanime_dmca/DMCa.html">DMCA</a>
+            <a href="../voidanime_terms/terms.html">Terms</a>
+        </nav>
+
+        <div class="site-footer-bottom">
+            <span>© 2026 HentaiCosmic. All rights reserved.</span>
+            <span>Video source: Hanimu.</span>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ================= LOADING ================= -->
+
+<div
+    class="loading"
+    id="loading"
+>
+
+    <div class="spinner" role="status" aria-label="Loading HentaiCosmic">
+        <span></span><span></span><span></span>
+    </div>
+
+</div>
+
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/anime-card-metadata.js"></script>
+<script src="js/app.js?v=20261221-no-tmdb"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

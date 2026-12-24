@@ -1,0 +1,322 @@
+﻿.listing-header .header-inner {
+    justify-content: space-between;
+}
+
+.listing-nav {
+    margin-left: auto;
+}
+
+.listing-nav a {
+    white-space: nowrap;
+}
+
+.listing-main {
+    min-height: calc(100vh - 160px);
+    padding-top: 112px;
+}
+
+.listing-filter-panel {
+    margin-bottom: 34px;
+}
+
+.catalog-page-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 150px;
+}
+
+.catalog-page-filters select:disabled {
+    opacity: .75;
+    cursor: not-allowed;
+}
+
+.listing-results {
+    scroll-margin-top: 96px;
+}
+
+.listing-results .section-header {
+    align-items: end;
+}
+
+.listing-results h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.listing-status {
+    padding-bottom: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.catalog-grid {
+    min-height: 220px;
+}
+
+.catalog-listing-card {
+    color: inherit;
+    text-decoration: none;
+}
+
+.catalog-listing-card:focus-visible {
+    outline: 2px solid #69c2ff;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.listing-empty-state {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Glass catalog cards for the trending and movie pages */
+body[data-catalog-mode="trending"] .listing-filter-panel,
+body[data-catalog-mode="movies"] .listing-filter-panel {
+    border-color: rgba(255, 255, 255, .14);
+    background: transparent;
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    backdrop-filter: blur(20px) saturate(120%);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 16px 42px rgba(0, 0, 0, .2);
+}
+
+body[data-catalog-mode="trending"] .catalog-grid,
+body[data-catalog-mode="movies"] .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body[data-catalog-mode="trending"] .catalog-listing-card,
+body[data-catalog-mode="movies"] .catalog-listing-card {
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    min-height: 211px;
+    padding: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 11px;
+    background: transparent;
+    -webkit-backdrop-filter: blur(18px) saturate(118%);
+    backdrop-filter: blur(18px) saturate(118%);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .045), 0 10px 26px rgba(0, 0, 0, .2);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+body[data-catalog-mode="trending"] .catalog-listing-card:hover,
+body[data-catalog-mode="movies"] .catalog-listing-card:hover {
+    border-color: rgba(255, 255, 255, .23);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(37, 38, 44, .66));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 16px 34px rgba(0, 0, 0, .3);
+    transform: translateY(-2px);
+}
+
+body[data-catalog-mode="trending"] .catalog-listing-card .card-image,
+body[data-catalog-mode="movies"] .catalog-listing-card .card-image {
+    width: 100%;
+    height: 190px;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 8px;
+}
+
+body[data-catalog-mode="trending"] .catalog-listing-card .card-info,
+body[data-catalog-mode="movies"] .catalog-listing-card .card-info {
+    min-width: 0;
+    padding-top: 1px;
+}
+
+body[data-catalog-mode="trending"] .catalog-listing-card .card-title,
+body[data-catalog-mode="movies"] .catalog-listing-card .card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.4;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.catalog-card-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 8px;
+    color: rgba(205, 213, 226, .78);
+    font-size: 10px;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+@media (max-width: 900px) {
+    .listing-header {
+        height: auto;
+        min-height: 76px;
+    }
+
+    .listing-header .header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 11px 0;
+    }
+
+    .listing-header .listing-nav {
+        order: 3;
+        display: flex;
+        width: 100%;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+        scrollbar-width: none;
+    }
+
+    .listing-header .listing-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .listing-main {
+        padding-top: 126px;
+    }
+
+    .catalog-page-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-page-filters button {
+        grid-column: span 2;
+    }
+
+    body[data-catalog-mode="trending"] .catalog-grid,
+    body[data-catalog-mode="movies"] .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-catalog-mode="trending"] .catalog-listing-card,
+    body[data-catalog-mode="movies"] .catalog-listing-card {
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .container.listing-main {
+        width: calc(100% - 30px);
+    }
+
+    .listing-main {
+        padding-top: 122px;
+    }
+
+    .listing-filter-panel {
+        padding: 14px;
+    }
+
+    .catalog-page-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-page-filters button {
+        grid-column: auto;
+    }
+
+    .listing-results .section-header {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body[data-catalog-mode="trending"] .catalog-grid,
+    body[data-catalog-mode="movies"] .catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body[data-catalog-mode="trending"] .catalog-listing-card,
+    body[data-catalog-mode="movies"] .catalog-listing-card {
+        grid-template-columns: 108px minmax(0, 1fr);
+        min-height: 176px;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    body[data-catalog-mode="trending"] .catalog-listing-card .card-image,
+    body[data-catalog-mode="movies"] .catalog-listing-card .card-image {
+        height: 158px;
+    }
+}
+
+/* Upcoming cards use the same horizontal glass layout as Trending. */
+body[data-catalog-mode="upcoming"] .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body[data-catalog-mode="upcoming"] .catalog-listing-card {
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    min-height: 211px;
+    padding: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 11px;
+    background: transparent;
+    -webkit-backdrop-filter: blur(18px) saturate(118%);
+    backdrop-filter: blur(18px) saturate(118%);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .045), 0 10px 26px rgba(0, 0, 0, .2);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+body[data-catalog-mode="upcoming"] .catalog-listing-card:hover {
+    border-color: rgba(255, 255, 255, .23);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(37, 38, 44, .66));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 16px 34px rgba(0, 0, 0, .3);
+    transform: translateY(-2px);
+}
+
+body[data-catalog-mode="upcoming"] .catalog-listing-card .card-image {
+    width: 100%;
+    height: 190px;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 8px;
+}
+
+body[data-catalog-mode="upcoming"] .catalog-listing-card .card-info {
+    min-width: 0;
+    padding-top: 1px;
+}
+
+body[data-catalog-mode="upcoming"] .catalog-listing-card .card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.4;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+@media (max-width: 900px) {
+    body[data-catalog-mode="upcoming"] .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-catalog-mode="upcoming"] .catalog-listing-card {
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body[data-catalog-mode="upcoming"] .catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body[data-catalog-mode="upcoming"] .catalog-listing-card {
+        grid-template-columns: 108px minmax(0, 1fr);
+        min-height: 176px;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    body[data-catalog-mode="upcoming"] .catalog-listing-card .card-image {
+        height: 158px;
+    }
+}

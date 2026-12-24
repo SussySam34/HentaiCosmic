@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08080b">
+    <title>AniList API Check | HentaiCosmic</title>
+    <link rel="stylesheet" href="site-header.css?v=20261220-clear-sidebar-v3">
+    <style>
+        :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #08080b; color: #f5f5f7; }
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0, rgba(109,78,224,.17), transparent 50%), #08080b; }
+        main { width: min(100%, 560px); }
+        .brand { margin-bottom: 24px; color: #a998ff; font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+        .card { padding: clamp(22px, 5vw, 34px); border: 1px solid #272630; border-radius: 18px; background: rgba(17,17,22,.94); box-shadow: 0 24px 80px rgba(0,0,0,.38); }
+        h1 { margin: 0; font-size: clamp(25px, 6vw, 34px); letter-spacing: -.04em; }
+        .intro { margin: 10px 0 24px; color: #a4a3ae; font-size: 14px; line-height: 1.6; }
+        .result { display: flex; align-items: flex-start; gap: 13px; min-height: 92px; padding: 17px; border: 1px solid #34323c; border-radius: 13px; background: #0d0d12; }
+        .indicator { flex: 0 0 11px; width: 11px; height: 11px; margin-top: 5px; border-radius: 50%; background: #a5a1b4; box-shadow: 0 0 15px currentColor; }
+        .result[data-state="checking"] .indicator { color: #aa9cff; background: currentColor; animation: pulse 1s ease-in-out infinite alternate; }
+        .result[data-state="up"] .indicator { color: #4dde9b; background: currentColor; }
+        .result[data-state="down"] .indicator { color: #ff656f; background: currentColor; }
+        .result[data-state="limited"] .indicator { color: #ffc75e; background: currentColor; }
+        .result[data-state="unknown"] .indicator { color: #9aa0b0; background: currentColor; }
+        .result-copy { min-width: 0; }
+        .result-title { margin: 0; font-size: 15px; font-weight: 750; }
+        .result-detail { margin: 6px 0 0; color: #a4a3ae; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+        .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 11px; color: #777684; font-size: 11px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        button, .link { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid #37343f; border-radius: 10px; color: #f5f5f7; background: #17161d; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+        button { border-color: transparent; background: #704fe3; }
+        button:hover { background: #8062ed; }
+        button:disabled { opacity: .65; cursor: wait; }
+        .link:hover { background: #201f28; }
+        .note { margin: 20px 2px 0; color: #898895; font-size: 12px; line-height: 1.65; }
+        .note strong { color: #c4c1cf; }
+        @keyframes pulse { to { opacity: .38; transform: scale(.78); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+    </style>
+
+    <link rel="stylesheet" href="site-footer.css">
+    <link rel="stylesheet" href="site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+<body>
+    <main>
+        <div class="brand">HentaiCosmic · Service check</div>
+        <section class="card" aria-labelledby="pageTitle">
+            <h1 id="pageTitle">Is the AniList API back?</h1>
+            <p class="intro">This sends a small read-only GraphQL request to AniList and checks whether it returns hentai data.</p>
+
+            <div class="result" id="result" data-state="checking" role="status" aria-live="polite">
+                <span class="indicator" aria-hidden="true"></span>
+                <div class="result-copy">
+                    <p class="result-title" id="resultTitle">Checking AniList API…</p>
+                    <p class="result-detail" id="resultDetail">Contacting graphql.anilist.co</p>
+                    <div class="meta"><span id="checkedAt">Check started automatically</span><span id="responseTime"></span></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="checkAgain" type="button">Check again</button>
+                <a class="link" href="https://anilist.co/" target="_blank" rel="noopener noreferrer">Open AniList website ↗</a>
+            </div>
+
+            <p class="note"><strong>Website and API status can differ.</strong> AniList’s website may load while its public API is still unavailable. “Available” here means the API answered this check; it doesn’t guarantee every API request will work.</p>
+        </section>
+    </main>
+    <script>
+        const endpoint = "https://graphql.anilist.co";
+        const query = "query AnimeCosmicHealthCheck { Media(id: 1, type: ANIME) { id title { romaji } } }";
+        const result = document.querySelector("#result");
+        const title = document.querySelector("#resultTitle");
+        const detail = document.querySelector("#resultDetail");
+        const checkedAt = document.querySelector("#checkedAt");
+        const responseTime = document.querySelector("#responseTime");
+        const button = document.querySelector("#checkAgain");
+
+        function showResult(state, heading, explanation) {
+            result.dataset.state = state;
+            title.textContent = heading;
+            detail.textContent = explanation;
+        }
+
+        async function checkApi() {
+            button.disabled = true;
+            button.textContent = "Checking…";
+            checkedAt.textContent = "Checking now";
+            responseTime.textContent = "";
+            showResult("checking", "Checking AniList API…", "Contacting graphql.anilist.co");
+            const startedAt = performance.now();
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 15000);
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({ query }),
+                    cache: "no-store",
+                    signal: controller.signal
+                });
+                const elapsed = Math.round(performance.now() - startedAt);
+                responseTime.textContent = elapsed + " ms";
+                const rawBody = await response.text();
+                let payload = null;
+                try { payload = JSON.parse(rawBody); } catch { /* The status code still helps diagnose a non-JSON response. */ }
+                const apiErrors = Array.isArray(payload?.errors) ? payload.errors : [];
+                const errorMessage = apiErrors.map((error) => error?.message).filter(Boolean).join(" ");
+
+                if (response.status === 403 && /temporarily disabled|unavailable|stability/i.test(errorMessage)) {
+                    showResult("down", "AniList API is unavailable", "AniList returned HTTP 403 and reported that the API is temporarily disabled.");
+                } else if (response.status === 429) {
+                    showResult("limited", "AniList API is responding, but rate-limited", "The API returned HTTP 429. Wait a little before trying again.");
+                } else if (response.status >= 500) {
+                    showResult("down", "AniList API returned a server error", "The API answered with HTTP " + response.status + ". It may be temporarily unavailable.");
+                } else if (response.ok && payload?.data?.Media?.id === 1) {
+                    const animeTitle = payload.data.Media.title?.romaji || "sample anime data";
+                    showResult("up", "AniList API is available", "The API returned " + animeTitle + " successfully.");
+                } else if (response.ok && apiErrors.length) {
+                    showResult("unknown", "AniList API answered, but the check query failed", errorMessage || "The API returned a GraphQL error.");
+                } else {
+                    showResult("unknown", "AniList API status is unclear", "The API returned HTTP " + response.status + (errorMessage ? ": " + errorMessage : "."));
+                }
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    showResult("unknown", "AniList API check timed out", "No response arrived within 15 seconds. This can indicate an outage or a connection problem.");
+                } else {
+                    showResult("unknown", "Could not confirm AniList API status", "The browser could not complete the request. Check your connection; a browser CORS or DNS error can look the same as an outage here.");
+                }
+            } finally {
+                window.clearTimeout(timeout);
+                checkedAt.textContent = "Checked " + new Date().toLocaleTimeString();
+                button.disabled = false;
+                button.textContent = "Check again";
+            }
+        }
+
+        button.addEventListener("click", checkApi);
+        checkApi();
+    </script>
+
+    <script src="site-footer.js"></script>
+</body>
+</html>

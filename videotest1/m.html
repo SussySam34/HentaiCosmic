@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Video Embed Test</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #0b0b0b;
+        color: white;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+    }
+
+    .header {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        padding: 0 30px;
+        background: #111;
+        border-bottom: 1px solid #222;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .video-container {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #222;
+    }
+
+    .video-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+    }
+
+    .info {
+        margin-top: 20px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+    }
+
+    .info h2 {
+        margin-bottom: 8px;
+    }
+
+    .info p {
+        color: #aaa;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+        .header {
+            padding: 0 15px;
+        }
+
+        .container {
+            margin-top: 15px;
+            padding: 0 10px;
+        }
+
+        .video-container {
+            border-radius: 5px;
+        }
+    }
+</style>
+```
+
+
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+
+<body>
+
+```
+<header class="header">
+    <h1>Video Embed Test</h1>
+</header>
+
+<main class="container">
+
+    <div class="video-container">
+
+        <iframe
+            src="https://megaplay.buzz/stream/s-2/341676/sub?autostart=true"
+            title="Video Player"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+    <div class="info">
+        <h2>Embed Test</h2>
+        <p>
+            This page is testing whether the external video player
+            can be loaded inside an iframe.
+        </p>
+    </div>
+
+</main>
+```
+
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

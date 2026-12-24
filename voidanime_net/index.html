@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HentaiCosmic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url('background.jpg') center center/cover no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Dark overlay */
+
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:0;
+}
+
+/* Anime character render */
+
+.characters{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:1150px;
+    max-width:95%;
+    z-index:1;
+    pointer-events:none;
+}
+
+/* Main content box */
+
+.container{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+
+    width:94%;
+    max-width:1100px;
+    height:360px;
+
+    padding:28px 30px;
+
+    display:flex;
+    gap:40px;
+
+    background:rgba(0,0,0,0.80);
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.45);
+
+    z-index:2;
+}
+
+/* Left Side */
+
+.left{
+    flex:0.9;
+}
+
+.logo{
+    font-size:48px;
+    font-weight:800;
+    color:white;
+    margin-bottom:20px;
+}
+
+.logo span{
+    color:white;
+}
+
+.search-box{
+    margin-bottom:18px;
+}
+
+.search-box input{
+    width:100%;
+    height:42px;
+
+    padding:0 15px;
+
+    border:none;
+    outline:none;
+
+    background:#07111f;
+
+    border-radius:10px;
+
+    color:white;
+    font-size:14px;
+}
+
+.search-box input::placeholder{
+    color:#7f8aa3;
+}
+
+.popular{
+    color:#c4cedf;
+    line-height:1.6;
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.popular strong{
+    color:white;
+}
+
+.button{
+    display:inline-block;
+
+    background:#3BB7F8;
+    color:white;
+
+    text-decoration:none;
+
+    padding:11px 20px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.button:hover{
+    transform:translateY(-2px);
+}
+
+/* Right Side */
+
+.right{
+    flex:1.4;
+}
+
+.title{
+    color:white;
+    font-size:20px;
+    font-weight:500;
+    margin-bottom:10px;
+}
+
+.description{
+    color:#bcc6d8;
+    line-height:1.6;
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.section-title{
+    color:white;
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:8px;
+    margin-top:12px;
+}
+
+.text{
+    color:#bcc6d8;
+    line-height:1.6;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.features{
+    list-style:none;
+}
+
+.features li{
+    color:#bcc6d8;
+    font-size:14px;
+    line-height:2;
+}
+
+.features li::before{
+    content:"– ";
+    color:white;
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+    body{
+        overflow:auto;
+    }
+
+    .characters{
+        width:700px;
+    }
+
+    .container{
+        position:relative;
+        top:auto;
+        left:auto;
+        transform:none;
+
+        width:92%;
+        height:auto;
+
+        margin:40px auto;
+
+        flex-direction:column;
+
+        padding:30px;
+    }
+
+    .logo{
+        font-size:42px;
+    }
+
+    .title{
+        font-size:28px;
+    }
+}
+
+</style> 
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+
+<body class="net-page">
+
+<div class="container">
+
+    <!-- Left Column -->
+    <div class="left">
+
+        <div class="logo">
+            Hentai<span>Cosmic</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search hentai titles...">
+        </div>
+
+        <div class="popular">
+            <strong>Popular searches:</strong>
+            Solo Leveling, One Piece,
+            Sakamoto Days, Naruto Shippuden,
+            Bleach, Blue Lock,
+            Demon Slayer, Shangri-La Frontier.
+        </div>
+
+        <a href="../home/index.html" class="button">
+            Visit Home →
+        </a>
+
+    </div>
+
+    <!-- Right Column -->
+    <div class="right">
+
+        <h1 class="title">
+            HentaiCosmic - Stream Hentai Online for FREE
+        </h1>
+
+        <p class="description">
+            HentaiCosmic is a free hentai streaming destination where fans can watch
+            high-quality hentai series and movies with English subtitles or dubbed audio.
+        </p>
+
+        <h2 class="section-title">
+            Is HentaiCosmic secure to use?
+        </h2>
+
+        <p class="text">
+            Absolutely. HentaiCosmic was built with user experience and safety in mind.
+            We actively monitor the platform and encourage users to report issues quickly.
+        </p>
+
+        <h2 class="section-title">
+            Why choose HentaiCosmic for watching hentai online?
+        </h2>
+
+        <ul class="features">
+            <li>Massive library covering classic and seasonal hentai.</li>
+            <li>Smooth streaming with optimized servers.</li>
+            <li>480p, 720p and 1080p quality options available.</li>
+        </ul>
+
+    </div>
+
+</div> 
+</body>
+</html>

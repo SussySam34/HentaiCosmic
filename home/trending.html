@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-catalog-mode="trending">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and filter trending anime on HentaiCosmic.">
+    <title>Trending Hentai | HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog-listing.css">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261208-trending-filter-black">
+</head>
+<body data-catalog-mode="trending">
+<header class="header listing-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">Hentai<span>Cosmic</span></a>
+        <nav class="desktop-nav listing-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trending.html" class="active" aria-current="page">Trending</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content listing-main">
+    <section class="filter-panel listing-filter-panel" aria-labelledby="filterHeading">
+        <h2 class="filter-title" id="filterHeading"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filter Trending Hentai</h2>
+        <div class="filters catalog-page-filters">
+            <select id="typeFilter" aria-label="Hentai type">
+                <option value="">All Types</option>
+                <option value="TV">TV</option>
+                <option value="MOVIE">Movie</option>
+                <option value="OVA">OVA</option>
+                <option value="ONA">ONA</option>
+                <option value="SPECIAL">Special</option>
+            </select>
+            <select id="genreFilter" aria-label="Genre">
+                <option value="">All Genres</option>
+                <option>Action</option>
+                <option>Adventure</option>
+                <option>Comedy</option>
+                <option>Drama</option>
+                <option>Fantasy</option>
+                <option>Horror</option>
+                <option>Mystery</option>
+                <option>Romance</option>
+                <option>Sci-Fi</option>
+                <option>Sports</option>
+            </select>
+            <select id="statusFilter" aria-label="Release status">
+                <option value="">All Statuses</option>
+                <option value="RELEASING">Ongoing</option>
+                <option value="FINISHED">Completed</option>
+                <option value="NOT_YET_RELEASED">Upcoming</option>
+            </select>
+            <select id="sortFilter" aria-label="Sort hentai">
+                <option value="TRENDING_DESC" selected>Trending</option>
+                <option value="POPULARITY_DESC">Most Popular</option>
+                <option value="SCORE_DESC">Highest Rated</option>
+                <option value="START_DATE_DESC">Newest</option>
+            </select>
+            <button id="applyFilters" type="button">Apply Filters</button>
+        </div>
+    </section>
+
+    <section class="anime-section listing-results" aria-labelledby="catalogTitle">
+        <div class="section-header">
+            <div>
+                <span class="section-small">TRENDING ON ANILIST</span>
+                <h1 id="catalogTitle">Trending Hentai</h1>
+            </div>
+            <span class="listing-status" id="catalogStatus" role="status" aria-live="polite">Loading hentai…</span>
+        </div>
+        <div class="anime-grid catalog-grid" id="catalogGrid" aria-busy="true"></div>
+        <div class="pagination" aria-label="Trending hentai pages">
+            <button id="previousPage" type="button" aria-label="Previous page" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <span id="pageNumber">Page 1</span>
+            <button id="nextPage" type="button" aria-label="Next page" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer"><div class="site-footer-inner">
+    <div class="site-footer-top">
+        <div class="site-footer-brand-block"><a class="site-footer-brand" href="index.html"><span>Hentai<span>Cosmic</span></span></a><p>Find your next favorite hentai and make it a good watch night.</p></div>
+        <a class="site-footer-join" href="index.html"><span>Back to HentaiCosmic</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="trending.html">Trending</a>
+    </nav>
+    <div class="site-footer-bottom"><span>© 2026 HentaiCosmic. All rights reserved.</span><span>Hentai, organized for your next watch.</span></div>
+</div></footer>
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/anime-card-metadata.js"></script>
+<script src="js/catalog-listing.js?v=20261215-hanimu"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

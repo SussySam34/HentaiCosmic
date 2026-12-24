@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Continue watching anime from where you left off on HentaiCosmic.">
+    <title>Continue watching — HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20261210-footer-bottom">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+<body class="profile-page">
+    <header class="topbar glass-surface">
+        <div class="topbar-inner">
+            <a class="brand" href="../home/index.html" aria-label="HentaiCosmic home">Hentai<span>Cosmic</span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../home/index.html">Home</a>
+                <a href="../voidanime_about/index.html">About</a>
+            </nav>
+            <form class="search" action="../home/index.html" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="search" placeholder="Search hentai..." aria-label="Search hentai" autocomplete="off">
+            </form>
+            <a class="top-avatar" href="index.html" aria-label="Your profile"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        </div>
+    </header>
+
+    <main class="page-shell continue-page-shell">
+        <section class="account-area continue-page-content" aria-labelledby="continue-title">
+            <div class="section-heading continue-page-heading">
+                <div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h1 id="continue-title">Continue watching</h1></div>
+                <button class="text-button" id="clear-continue" type="button">Clear all</button>
+            </div>
+            <div class="continue-items" id="continue-items"></div>
+            <div class="empty-state" id="continue-empty" role="status">
+                <span class="empty-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+                <h2>Nothing in progress yet</h2>
+                <p>Start an episode on this device and it will appear here. Your saved playback position stays on this device.</p>
+                <a class="neutral-button" href="../home/index.html#trending">Find something to watch</a>
+            </div>
+        </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="continue.js?v=20261215-hanimu"></script>
+    <script src="../site-header.js?v=20261208-logo-transparent"></script>
+    <script src="../site-footer.js"></script>
+</body>
+</html>

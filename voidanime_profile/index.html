@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your HentaiCosmic account and watch list.">
+    <title>Your Profile — HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20261220-watchlist-glass">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+<body class="profile-page">
+    <header class="topbar glass-surface">
+        <div class="topbar-inner">
+            <a class="brand" href="../home/index.html" aria-label="HentaiCosmic home">Hentai<span>Cosmic</span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../home/index.html">Home</a>
+                <a href="../voidanime_about/index.html">About</a>
+            </nav>
+            <form class="search" action="../home/index.html" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="search" placeholder="Search hentai..." aria-label="Search hentai" autocomplete="off">
+            </form>
+            <a class="top-avatar" href="#profile-panel" aria-label="Your profile" data-open-tab="profile-panel"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        
+
+        <section class="account-area" aria-label="Profile dashboard">
+            <nav class="account-tabs glass-surface" role="tablist" aria-label="Profile sections">
+                <button class="tab active" type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="profile-panel" data-tab="profile-panel"><i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span></button>
+                
+                <button class="tab" type="button" role="tab" id="tab-watchlist" aria-selected="false" aria-controls="watchlist-panel" data-tab="watchlist-panel"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Watch list</span></button>
+                <button class="tab" type="button" role="tab" id="tab-notifications" aria-selected="false" aria-controls="notifications-panel" data-tab="notifications-panel"><i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span></button>
+                <button class="tab" type="button" role="tab" id="tab-appearance" aria-selected="false" aria-controls="appearance-panel" data-tab="appearance-panel"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Appearance</span></button>
+
+            </nav>
+
+            <div class="panel-stack glass-surface">
+                <section class="tab-panel" role="tabpanel" id="profile-panel" aria-labelledby="tab-profile">
+                    <section class="mal-profile-card" id="mal-profile-card" aria-label="Local profile">
+                        <div class="mal-profile-header">
+                            <div class="mal-profile-avatar-wrap">
+                                <img id="mal-profile-picture" class="mal-profile-avatar" alt="" hidden>
+                                <span id="mal-profile-avatar-fallback" class="mal-profile-avatar-fallback" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+                            </div>
+                            <div class="mal-profile-identity">
+                                <span class="eyebrow">LOCAL ACCOUNT</span>
+                                <h2 id="mal-profile-name">Your Profile</h2>
+                                <p id="mal-profile-meta">Saved locally in this browser</p>
+                            </div>
+                            <div class="mal-profile-actions">
+                                <a class="mal-profile-link" id="mal-profile-link" href="../voidanime_login/index.html">Set Name</a>
+                                <button class="mal-profile-button" id="mal-profile-refresh" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button>
+                            </div>
+                        </div>
+                        <p class="mal-profile-message" id="mal-profile-message" role="status" aria-live="polite" hidden></p>
+                        <div class="mal-profile-content" id="mal-profile-content">
+                            <div class="mal-profile-highlights">
+                                <div class="mal-profile-highlight"><span>Days watched</span><strong id="mal-days-watched">0.0</strong></div>
+                                <div class="mal-profile-highlight"><span>Mean score</span><strong id="mal-mean-score">0.00</strong></div>
+                            </div>
+                            <div class="mal-profile-meter" id="mal-profile-meter" role="img" aria-label="Hentai list status breakdown">
+                                <span class="mal-meter-watching" data-mal-meter="watching"></span>
+                                <span class="mal-meter-completed" data-mal-meter="completed"></span>
+                                <span class="mal-meter-on-hold" data-mal-meter="on_hold"></span>
+                                <span class="mal-meter-dropped" data-mal-meter="dropped"></span>
+                                <span class="mal-meter-planned" data-mal-meter="plan_to_watch"></span>
+                            </div>
+                            <div class="mal-profile-stats">
+                                <div class="mal-profile-stat"><span><i class="mal-stat-dot watching"></i>Watching</span><strong id="mal-stat-watching">0</strong></div>
+                                <div class="mal-profile-stat"><span><i class="mal-stat-dot completed"></i>Completed</span><strong id="mal-stat-completed">0</strong></div>
+                                <div class="mal-profile-stat"><span><i class="mal-stat-dot on-hold"></i>On-Hold</span><strong id="mal-stat-on-hold">0</strong></div>
+                                <div class="mal-profile-stat"><span><i class="mal-stat-dot dropped"></i>Dropped</span><strong id="mal-stat-dropped">0</strong></div>
+                                <div class="mal-profile-stat"><span><i class="mal-stat-dot planned"></i>Plan to Watch</span><strong id="mal-stat-planned">0</strong></div>
+                                <div class="mal-profile-stat"><span>Total Entries</span><strong id="mal-stat-total">0</strong></div>
+                                <div class="mal-profile-stat"><span>Rewatched</span><strong id="mal-stat-rewatched">0</strong></div>
+                                <div class="mal-profile-stat"><span>Episodes Watched</span><strong id="mal-stat-episodes">0</strong></div>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+
+                
+                <section class="tab-panel simple-panel" role="tabpanel" id="watchlist-panel" aria-labelledby="tab-watchlist" hidden>
+                    <div class="section-heading watchlist-section-heading">
+                        <div><span class="eyebrow">YOUR COLLECTION</span><h2>Watch list</h2></div>
+                        <div class="watchlist-sync-tools">
+                            <button class="outline-button" id="watchlist-export-btn" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Export</button>
+                            <button class="outline-button" id="watchlist-import-btn" type="button"><i class="fa-solid fa-upload" aria-hidden="true"></i> Import</button>
+                            <input id="watchlist-import-file" type="file" accept=".json,application/json" hidden>
+                            <span class="list-total" id="watchlist-total">0 titles</span>
+                        </div>
+                    </div>
+                    <div class="subtabs watch-status-tabs" role="tablist" aria-label="Watch list status">
+                        <button class="subtab active" type="button" aria-pressed="true" data-status="all">All</button><button class="subtab" type="button" aria-pressed="false" data-status="watching">Watching</button><button class="subtab" type="button" aria-pressed="false" data-status="on-hold">On-Hold</button><button class="subtab" type="button" aria-pressed="false" data-status="planned">Planned</button><button class="subtab" type="button" aria-pressed="false" data-status="dropped">Dropped</button><button class="subtab" type="button" aria-pressed="false" data-status="watched">Watched</button>
+                    </div>
+                    
+                    <div class="watchlist-items" id="watchlist-items"></div>
+                    <div class="compact-empty" id="watchlist-empty" hidden>No hentai in this status yet.</div>
+                </section>
+                <section class="tab-panel simple-panel" role="tabpanel" id="notifications-panel" aria-labelledby="tab-notifications" hidden>
+                    <div class="section-heading"><div><span class="eyebrow">STAY IN THE LOOP</span><h2>Notifications</h2></div></div>
+                    <div class="notifications-empty empty-state" role="status">
+                        <div class="empty-icon"><i class="fa-regular fa-bell" aria-hidden="true"></i></div>
+                        <h2>No notifications yet</h2>
+                        <p>New notifications will appear here.</p>
+                    </div>
+                </section>
+                <section class="tab-panel simple-panel appearance-panel" role="tabpanel" id="appearance-panel" aria-labelledby="tab-appearance" hidden>
+                    <div class="section-heading appearance-heading">
+                        <div>
+                            <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+                            <h2>Appearance</h2>
+                            <p>Choose a background for HentaiCosmic. Your choice is saved in this browser.</p>
+                        </div>
+                    </div>
+                    <div class="appearance-grid" role="radiogroup" aria-label="Choose a site background">
+                        <button class="appearance-choice selected" type="button" role="radio" aria-checked="true" aria-pressed="true" data-background-choice="cosmic">
+                            <span class="appearance-preview"><img src="/assets/animecosmic-space-background.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Cosmic Starfield</strong><span>HentaiCosmic default</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="galaxy">
+                            <span class="appearance-preview"><img src="/voidanime_login/background.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Galaxy</strong><span>A bright spiral galaxy</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="autumn">
+                            <span class="appearance-preview"><img src="/assets/background-autumn.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Autumn</strong><span>Golden autumn trees reflected in a lake</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="summer">
+                            <span class="appearance-preview"><img src="/assets/background-summer.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Summer</strong><span>A colorful sunset over a mountain lake</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="winter">
+                            <span class="appearance-preview"><img src="/assets/background-winter.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Winter</strong><span>Snowy mountains and pine forest</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="rainy">
+                            <span class="appearance-preview"><img src="/assets/background-rainy.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Rainy</strong><span>Raindrops on autumn leaves</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="moonlit">
+                            <span class="appearance-preview"><img src="/voidanime_net/background.jpg" alt="" loading="lazy"></span>
+                            <span class="appearance-choice-copy"><strong>Moonlit Shrine</strong><span>Blue moon over a forest torii gate</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                        <button class="appearance-choice custom-wallpaper-choice" type="button" role="radio" aria-checked="false" aria-pressed="false" data-background-choice="custom">
+                            <span class="appearance-preview custom-wallpaper-preview">
+                                <img id="appearance-custom-preview" alt="Custom wallpaper preview" hidden>
+                                <span class="custom-wallpaper-placeholder" id="appearance-custom-placeholder">
+                                    <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                    <span>Desktop 16:9 or phone 9:16</span>
+                                </span>
+                            </span>
+                            <span class="appearance-choice-copy"><strong>Your wallpaper</strong><span id="appearance-custom-description">Desktop 16:9 · phone 9:16</span></span>
+                            <i class="fa-solid fa-check appearance-choice-check" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="appearance-custom-tools">
+                        <div class="appearance-custom-copy">
+                            <strong>Use your own wallpaper</strong>
+                            <p>Desktop images must be 16:9 and phone images must be 9:16. Both stay in this browser on this device and are never uploaded. If one is missing, the other is used.</p>
+                        </div>
+                        <div class="appearance-wallpaper-slots">
+                            <div class="appearance-wallpaper-slot">
+                                <span class="appearance-slot-preview">
+                                    <img id="appearance-desktop-wallpaper-preview" alt="" hidden>
+                                    <span id="appearance-desktop-wallpaper-placeholder" class="appearance-slot-placeholder"><i class="fa-solid fa-desktop" aria-hidden="true"></i> No desktop image</span>
+                                </span>
+                                <strong>Desktop · 16:9</strong>
+                                <span class="appearance-slot-status" id="appearance-desktop-wallpaper-status">Not set</span>
+                                <input id="appearance-desktop-wallpaper-file" type="file" accept="image/*" hidden>
+                                <div class="appearance-slot-actions">
+                                    <button class="outline-button" id="appearance-desktop-wallpaper-upload" type="button">Choose image</button>
+                                    <button class="outline-button" id="appearance-desktop-wallpaper-remove" type="button" disabled>Remove</button>
+                                </div>
+                            </div>
+                            <div class="appearance-wallpaper-slot">
+                                <span class="appearance-slot-preview">
+                                    <img id="appearance-mobile-wallpaper-preview" alt="" hidden>
+                                    <span id="appearance-mobile-wallpaper-placeholder" class="appearance-slot-placeholder"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> No phone image</span>
+                                </span>
+                                <strong>Phone · 9:16</strong>
+                                <span class="appearance-slot-status" id="appearance-mobile-wallpaper-status">Not set</span>
+                                <input id="appearance-mobile-wallpaper-file" type="file" accept="image/*" hidden>
+                                <div class="appearance-slot-actions">
+                                    <button class="outline-button" id="appearance-mobile-wallpaper-upload" type="button">Choose image</button>
+                                    <button class="outline-button" id="appearance-mobile-wallpaper-remove" type="button" disabled>Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="appearance-footer">
+                        <p id="appearance-status" role="status" aria-live="polite">Background changes save automatically. Custom wallpapers stay only on this device.</p>
+                        <button class="outline-button" id="appearance-reset" type="button">Reset to default</button>
+                    </div>
+                </section>
+                
+                
+            </div>
+        </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../home/js/api.js?v=20261220-hanimu-only"></script>
+    <script src="script.js?v=20261224-no-mal"></script>
+    <script src="../site-header.js?v=20261220-moonlit-bg"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

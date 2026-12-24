@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Terms of Use - HENTAICOSMIC</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            background: transparent;
+            position: relative;
+        }
+        
+        /* ================= MAIN SITE SCROLLBAR ================= */
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #263449 transparent;
+        }
+
+        /* Chrome, Edge, Safari */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #263449;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2f8cff;
+        }
+
+        /* =========================================
+           BACKGROUND IMAGE
+        ========================================= */
+
+        /* Background wallpaper is provided by ../site-background.css + ../site-header.js */
+        body::before,
+        body::after {
+            content: none;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 28px;
+
+            background: rgba(8, 8, 8, 0.82);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .site-global-nav > a {
+            text-decoration: none;
+        }
+
+        /* Logo */
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            color: #ffffff;
+
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+
+        /* Search */
+
+        .search-container {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+
+            padding: 0 30px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 520px;
+
+            height: 42px;
+
+            padding: 0 18px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: #ffffff;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+
+            backdrop-filter: blur(8px);
+
+            transition: 0.2s;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .search-box:focus {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* User */
+
+        .user-btn {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .user-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main {
+            width: 100%;
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            padding: 45px 30px 80px;
+        }
+
+
+        /* Breadcrumb */
+
+        .breadcrumb {
+            font-size: 14px;
+
+            color: rgba(255, 255, 255, 0.55);
+
+            margin-bottom: 38px;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+
+        /* Terms Container */
+
+        .terms-container {
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: 44px auto 0;
+
+            padding: 42px;
+
+            background: transparent;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+
+            box-shadow:
+                inset 0 1px rgba(255, 255, 255, 0.07),
+                0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* Page Title */
+
+        .page-title {
+            text-align: center;
+
+            font-size: 32px;
+
+            font-weight: 700;
+
+            margin-bottom: 45px;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        /* Section */
+
+        .terms-section {
+            margin-bottom: 34px;
+        }
+
+        .terms-section h2 {
+            font-size: 18px;
+
+            font-weight: 600;
+
+            margin-bottom: 12px;
+
+            color: #ffffff;
+        }
+
+        .terms-section p {
+            font-size: 14px;
+
+            line-height: 1.9;
+
+            color: rgba(255, 255, 255, 255);
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            width: 100%;
+
+            min-height: 190px;
+
+            padding: 40px 60px;
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr;
+
+            gap: 40px;
+
+            background: url("../voidanime_login/background.jpg") center 48% / cover no-repeat;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+
+        /* Footer Logo */
+
+        .footer-brand h2 {
+            font-size: 20px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            max-width: 300px;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+
+        /* Footer Columns */
+
+        .footer-column h3 {
+            font-size: 14px;
+
+            font-weight: 600;
+
+            margin-bottom: 15px;
+
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .footer-column {
+            justify-self: end;
+        }
+
+        .footer-column a {
+            display: block;
+
+            width: fit-content;
+
+            margin-bottom: 9px;
+
+            font-size: 13px;
+
+            color: rgba(255, 255, 255, 0.5);
+
+            text-decoration: none;
+
+            transition: 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            /* =========================================
+            BACKGROUND IMAGE
+            ========================================= */
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+
+                background-image:
+                    linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, .46)),
+                    var(--site-background-image, url("../assets/animecosmic-space-background.jpg"));
+            
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+
+                z-index: -2;
+            }
+
+            /* Extra dark effect */
+            body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+
+                background:080808;
+            
+
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            .header {
+                padding: 0 15px;
+            }
+
+            .logo { font-size: 17px; }
+
+            .search-container {
+                padding: 0 10px;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .main {
+                padding: 30px 15px 60px;
+            }
+
+            .breadcrumb {
+                margin-bottom: 25px;
+            }
+
+            .terms-container {
+                margin-top: 28px;
+                padding: 28px 22px;
+            }
+
+            .page-title {
+                font-size: 26px;
+                margin-bottom: 35px;
+            }
+
+            .terms-section h2 {
+                font-size: 17px;
+            }
+
+            .terms-section p {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            .footer {
+                grid-template-columns: 1fr 1fr;
+
+                padding: 35px 25px;
+
+                gap: 30px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .search-container {
+                min-width: 0;
+                padding: 0 8px;
+            }
+
+            .search-box { padding: 0 10px; font-size: 12px; }
+
+            .footer {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+        <a class="logo" href="../home/index.html" aria-label="HentaiCosmic home">
+            HentaiCosmic
+        </a>
+
+        <form class="search-container" action="../home/index.html" method="get" role="search">
+            <input
+                type="search"
+                class="search-box"
+                name="search"
+                placeholder="Search hentai..."
+                aria-label="Search hentai"
+            >
+        </form>
+
+        <a class="user-btn" href="../voidanime_profile/index.html" aria-label="Open profile" title="Profile">
+            👤
+        </a>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================= -->
+
+    <main class="main">
+
+        
+
+
+        <div class="terms-container">
+
+            <h1 class="page-title">
+                Terms of Use
+            </h1>
+
+
+            <section class="terms-section">
+
+                <h2>
+                    1. Terms
+                </h2>
+
+                <p>
+                    By accessing and using HENTAICOSMIC, you agree to comply
+                    with these Terms of Use. If you do not agree with any
+                    part of these terms, please discontinue using the website.
+                    The materials contained in this Website are protected by 
+                    copyright and trade mark law.
+                </p>
+
+            </section>
+
+
+            <section class="terms-section">
+
+                <h2>
+                    2. Use License
+                </h2>
+
+                <p>
+                    Permission is granted to temporarily access the materials
+                    available on HENTAICOSMIC for personal and non-commercial
+                    use. You may not modify, copy, redistribute, or attempt
+                    to misuse any material provided through the website.
+                </p>
+
+            </section>
+
+
+            <section class="terms-section">
+
+                <h2>
+                    3. Disclaimer
+                </h2>
+
+                <p>
+                    The information and services provided on this website are
+                    provided on an "as is" basis. HENTAICOSMIC makes no
+                    warranties regarding the accuracy, reliability, or
+                    availability of the website and its content.
+                </p>
+
+            </section>
+
+
+            <section class="terms-section">
+
+                <h2>
+                    4. Website Availability
+                </h2>
+
+                <p>
+                    We may modify, suspend, or discontinue any part of the
+                    website at any time without prior notice. We are not
+                    responsible for interruptions caused by technical issues,
+                    maintenance, or third-party services.
+                </p>
+
+            </section>
+
+
+            <section class="terms-section">
+
+                <h2>
+                    5. Changes to Terms
+                </h2>
+
+                <p>
+                    HENTAICOSMIC reserves the right to update these Terms of Use
+                    when necessary. Continued use of the website after changes
+                    are published constitutes acceptance of the updated terms.
+                </p>
+
+            </section>
+            
+            <section class="terms-section">
+
+                <h2>
+                    6. Revisions
+                </h2>
+
+                <p>
+                    The materials appearing on HENTAICOSMIC Website may include
+                    technical, typographical, or photographic errors. HENTAICOSMIC
+                    will not promise that any of the materials in this Website are 
+                    accurate, complete, or current. HENTAICOSMIC may change the
+                    materials contained on its Website at any time without notice. 
+                    HENTAICOSMIC does not make any commitment to update the materials.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <h2>HentaiCosmic</h2>
+
+            <p>
+                Your destination for discovering and enjoying hentai.
+            </p>
+
+        </div>
+
+
+        <nav class="footer-column" aria-label="Footer links">
+            <a href="#">Contact</a>
+            <a href="../voidanime_dmca/DMCa.html">DMCA</a>
+            <a href="terms.html">Terms</a>
+            <a href="../voidanime_about/index.html">About</a>
+        </nav>
+
+    </footer>
+
+    <script src="../site-header.js?v=20261220-moonlit-bg"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

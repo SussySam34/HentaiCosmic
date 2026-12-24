@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse hentai categories, tags, brands, and release years on HentaiCosmic.">
+    <title>Browse Categories | HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog-listing.css">
+    <link rel="stylesheet" href="discover.css?v=20261216-browse">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261210-discover-watch-black">
+</head>
+<body class="discover-page browse-page">
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">Hentai<span>Cosmic</span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trending.html">Trending</a>
+            <a href="explore.html" aria-current="page">Explore</a>
+        </nav>
+    </div>
+</header>
+
+<main class="discover-main browse-main">
+    <section class="browse-shell" aria-labelledby="browseHeading">
+        <div class="browse-header">
+            <div class="browse-title-block">
+                <h1 id="browseHeading">Browse</h1>
+                <p class="browse-subtitle" id="browseSubtitle">Explore categories, tags, brands, and release years.</p>
+            </div>
+            <div class="browse-toolbar">
+                <div class="browse-tabs" role="tablist" aria-label="Browse mode">
+                    <button class="browse-tab is-active" type="button" role="tab" aria-selected="true" data-browse-tab="tags">
+                        <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                        <span>Categories &amp; Tags</span>
+                    </button>
+                    <button class="browse-tab" type="button" role="tab" aria-selected="false" data-browse-tab="brands">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <span>Brands</span>
+                    </button>
+                    <button class="browse-tab" type="button" role="tab" aria-selected="false" data-browse-tab="years">
+                        <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+                        <span>Years</span>
+                    </button>
+                </div>
+
+                <div class="browse-controls">
+                    <label class="browse-search-box" aria-label="Filter categories">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="browseFilterInput" type="search" placeholder="Filter categories…" autocomplete="off">
+                    </label>
+                    <select id="browseCategorySort" class="browse-select" aria-label="Sort categories">
+                        <option value="COUNT_DESC">Most Series</option>
+                        <option value="NAME_ASC">A – Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="browseDirectoryView">
+            <div class="browse-status-row">
+                <span id="browseDirectoryCount" class="browse-count">Loading categories…</span>
+            </div>
+            <div id="browseCategoryGrid" class="browse-category-grid" aria-live="polite">
+                <div class="browse-loading-state">
+                    <span class="schedule-spinner" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Loading catalog categories…</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="browseResultsView" class="browse-results-view" hidden>
+            <div class="browse-results-bar">
+                <button id="browseBackButton" class="browse-back-btn" type="button">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>All Categories</span>
+                </button>
+                <div class="browse-active-meta">
+                    <h2 id="browseActiveTitle">Category</h2>
+                    <p id="browseActiveDesc" class="browse-active-desc"></p>
+                </div>
+                <div class="browse-results-filters">
+                    <select id="browseResultFormat" class="browse-select" aria-label="Filter by format">
+                        <option value="">All Formats</option>
+                        <option value="OVA">OVA</option>
+                        <option value="TV">TV</option>
+                    </select>
+                    <select id="browseResultSort" class="browse-select" aria-label="Sort results">
+                        <option value="TRENDING_DESC">Most Popular</option>
+                        <option value="VIEWS_DESC">Most Viewed</option>
+                        <option value="RELEASE_DATE_DESC">Newest</option>
+                        <option value="TITLE">Title A – Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="browse-status-row">
+                <span id="browseResultsStatus" class="browse-count"></span>
+            </div>
+
+            <div id="browseResultsGrid" class="browse-results-grid" aria-live="polite"></div>
+
+            <div id="browsePagination" class="pagination-controls" hidden>
+                <button id="browsePrevPage" type="button" disabled>Previous</button>
+                <span id="browsePageNumber">Page 1</span>
+                <button id="browseNextPage" type="button" disabled>Next</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer"><div class="site-footer-inner">
+    <div class="site-footer-top">
+        <div class="site-footer-brand-block"><a class="site-footer-brand" href="index.html"><span>Hentai<span>Cosmic</span></span></a><p>Find your next favorite hentai and make it a good watch night.</p></div>
+        <a class="site-footer-join" href="index.html"><span>Back to HentaiCosmic</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="trending.html">Trending</a><a href="explore.html">Explore</a>
+    </nav>
+    <div class="site-footer-bottom"><span>© 2026 HentaiCosmic. All rights reserved.</span><span>Find your next favorite hentai.</span></div>
+</div></footer>
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/anime-card-metadata.js"></script>
+<script src="js/discover.js?v=20261220-fix-quotes"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+<script src="../site-footer.js"></script>
+</body>
+</html>

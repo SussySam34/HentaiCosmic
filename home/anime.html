@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080812">
+    <meta name="description" content="Anime details, characters, and related series on HentaiCosmic.">
+    <title>Hentai Details | HentaiCosmic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="anime-detail.css?v=20261209-panel-gap">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261208-light-hero-button-text">
+</head>
+<body class="anime-detail-body">
+<header class="header anime-detail-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="HentaiCosmic home">Hentai<span>Cosmic</span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trending.html">Trending</a>
+        </nav>
+        <a class="detail-header-join" href="../voidanime_login/index.html">Join now</a>
+    </div>
+</header>
+
+<main>
+    <section class="anime-detail-hero" id="detailHero" aria-labelledby="detailTitle">
+        <div class="container anime-detail-hero-inner">
+            <div class="anime-detail-main">
+                <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a><span>•</span><a href="trending.html">Hentai</a><span>•</span><span id="breadcrumbTitle">Loading</span>
+                </nav>
+                <div class="anime-detail-summary">
+                    <img class="detail-poster" id="detailPoster" src="" alt="" fetchpriority="high">
+                    <div class="detail-copy">
+                        <span class="detail-format" id="detailFormat">Hentai</span>
+                        <h1 id="detailTitle">Loading hentai…</h1>
+                        <div class="detail-badges" id="detailBadges"></div>
+                        <p class="detail-description" id="detailDescription">Loading hentai information…</p>
+                        <button class="detail-more" id="descriptionToggle" type="button" hidden>Read more</button>
+                        <div class="detail-genre-list" id="detailGenres"></div>
+                        <div class="detail-actions">
+                            <button class="detail-watch-button" id="detailWatch" type="button">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i> Watch now
+                            </button>
+                            <button class="detail-list-button" id="detailList" type="button" aria-pressed="false">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Add to List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="detail-facts" aria-label="Hentai information">
+                <div class="detail-fact"><strong>Japanese:</strong><span id="factJapanese">—</span></div>
+                <div class="detail-fact"><strong>Aired:</strong><span id="factAired">—</span></div>
+                <div class="detail-fact"><strong>Duration:</strong><span id="factDuration">—</span></div>
+                <div class="detail-fact"><strong>Status:</strong><span id="factStatus">—</span></div>
+                <div class="detail-fact"><strong>MAL Score:</strong><span id="factScore">—</span></div>
+                <div class="detail-fact detail-fact-genres"><strong>Genres:</strong><div id="factGenres"></div></div>
+                <div class="detail-fact"><strong>Studios:</strong><span id="factStudios">—</span></div>
+                <div class="detail-fact"><strong>Producers:</strong><span id="factProducers">—</span></div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="container detail-content">
+        <div class="detail-content-main">
+            <section class="detail-section" id="episodesSection" aria-labelledby="episodesHeading" hidden>
+                <div class="detail-section-heading">
+                    <div><span class="detail-eyebrow">WATCH EPISODES</span><h2 id="episodesHeading">Episodes</h2></div>
+                </div>
+                <div class="detail-episode-list" id="episodeList"></div>
+            </section>
+
+            <section class="detail-section" id="charactersSection" aria-labelledby="charactersHeading" hidden>
+                <div class="detail-section-heading">
+                    <div><span class="detail-eyebrow">MEET THE CAST</span><h2 id="charactersHeading">Characters &amp; Voice Actors</h2></div>
+                    <a class="detail-section-link" id="charactersSource" href="#charactersSection" target="_blank" rel="noreferrer">View more <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="character-grid" id="characterGrid"></div>
+            </section>
+
+            <section class="detail-section" id="recommendationsSection" aria-labelledby="recommendationsHeading" hidden>
+                <div class="detail-section-heading"><div><span class="detail-eyebrow">KEEP EXPLORING</span><h2 id="recommendationsHeading">You may also like</h2></div></div>
+                <div class="detail-recommendation-grid" id="recommendationGrid"></div>
+            </section>
+        </div>
+
+        <aside class="detail-related-column">
+            <section class="detail-section detail-trailer-section" id="trailerSection" aria-labelledby="trailerHeading" hidden>
+                <div class="detail-section-heading"><div><span class="detail-eyebrow">WATCH THE PREVIEW</span><h2 id="trailerHeading">Trailer</h2></div></div>
+                <div class="detail-trailer-player" id="trailerPlayer"></div>
+            </section>
+
+            <section class="detail-section related-section" id="relatedSection" aria-labelledby="relatedHeading" hidden>
+                <div class="detail-section-heading"><div><span class="detail-eyebrow">MORE TO WATCH</span><h2 id="relatedHeading">Related Hentai</h2></div></div>
+                <div class="related-list" id="relatedList"></div>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<div class="detail-state" id="detailState" role="status" aria-live="polite">Loading hentai details…</div>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-top">
+            <div class="site-footer-brand-block"><a class="site-footer-brand" href="index.html"><span>Hentai<span>Cosmic</span></span></a><p>Find your next favorite hentai and make it a good watch night.</p></div>
+            <a class="site-footer-join" href="index.html"><span>Back to HentaiCosmic</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <nav class="site-footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="trending.html">Trending</a></nav>
+        <div class="site-footer-bottom"><span>© 2026 HentaiCosmic. All rights reserved.</span><span>Video source: Hanimu.</span></div>
+    </div>
+</footer>
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/anime-card-metadata.js"></script>
+<script src="js/anime-detail.js?v=20261215-hanimu"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

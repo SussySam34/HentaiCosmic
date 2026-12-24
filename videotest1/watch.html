@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Watch hentai | HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #050505;
+            --surface: #0c0c0d;
+            --surface-raised: #141416;
+            --line: rgba(255,255,255,.09);
+            --text: #f5f7fb;
+            --muted: #9099aa;
+            --blue: #4795ff;
+            --blue-bright: #66a7ff;
+            --green: #5fdaa0;
+            --gold: #f3c96c;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scrollbar-color: #29364b transparent; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.46)),
+                url("../home/assets/starfield-background.jpg");
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: "DM Sans", sans-serif;
+        }
+        button, input, textarea, select { font: inherit; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button { color: inherit; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        .site-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            height: 72px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(8,10,16,.88);
+            backdrop-filter: blur(18px);
+        }
+        .header-inner, .page { width: min(1420px, calc(100% - 48px)); margin: 0 auto; }
+        .header-inner { height: 100%; display: flex; align-items: center; gap: 40px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 20px/1 "Manrope", sans-serif; letter-spacing: -.8px; white-space: nowrap; }
+        .brand-name span { color: #fff; }
+        .main-nav { display: flex; align-items: center; gap: 28px; color: #aab2c0; font-size: 13px; font-weight: 600; }
+        .main-nav a { transition: color .2s; }
+        .main-nav a:hover, .main-nav a[aria-current="page"] { color: white; }
+        .header-search { position: relative; margin-left: auto; width: 240px; }
+        .header-search svg { position: absolute; top: 50%; left: 13px; width: 15px; height: 15px; transform: translateY(-50%); fill: #7f899b; }
+        .header-search input { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 13px 0 36px; outline: 0; color: white; background: transparent; font-size: 12px; }
+        .header-search input:focus { border-color: rgba(71,149,255,.6); }
+        .site-search-results { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 32px)); max-height: min(440px, calc(100vh - 90px)); overflow: auto; padding: 6px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(12,13,17,.98); box-shadow: 0 18px 48px rgba(0,0,0,.58); backdrop-filter: blur(16px); }
+        .site-search-results[hidden] { display: none; }
+        .site-search-option { width: 100%; display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; padding: 7px; border: 0; border-radius: 8px; color: var(--text); text-align: left; background: transparent; cursor: pointer; }
+        .site-search-option:hover, .site-search-option[aria-selected="true"] { background: rgba(105,73,232,.18); }
+        .site-search-poster { width: 42px; height: 56px; overflow: hidden; border-radius: 6px; background: linear-gradient(145deg,#3b315e,#17151f); }
+        .site-search-poster img { width: 100%; height: 100%; object-fit: cover; }
+        .site-search-copy { min-width: 0; }
+        .site-search-title { display: -webkit-box; overflow: hidden; color: #f1f2f6; font: 700 12px/1.4 "Manrope",sans-serif; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .site-search-meta { margin-top: 5px; color: #8c96a8; font-size: 10px; }
+        .site-search-status { padding: 11px 9px; color: #929bad; font-size: 11px; line-height: 1.5; }
+        .profile-button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(106,166,255,.22); border-radius: 50%; background: rgba(71,149,255,.12); color: #a8ccff; font-size: 11px; font-weight: 700; }
+
+        .page { padding: 26px 0 38px; }
+        .breadcrumbs { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: #788397; font-size: 11px; font-weight: 600; letter-spacing: .035em; text-transform: uppercase; }
+        .breadcrumbs a:hover { color: white; }
+        .crumb-separator { color: #485267; }
+        .watch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 315px; align-items: start; gap: 22px; }
+        .player-column { min-width: 0; }
+        .player-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 15px;
+            background: #030406;
+            box-shadow: 0 22px 60px rgba(0,0,0,.34);
+        }
+        .player-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #030406; }
+        .player-frame iframe[hidden] { display: none; }
+        .player-frame video { display: block; width: 100%; height: 100%; background: #030406; object-fit: contain; }
+        .player-frame video[hidden] { display: none; }
+        .player-empty {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 35%, rgba(60,106,173,.16), transparent 38%), #07090e;
+        }
+        .player-empty.show { display: flex; }
+        .empty-play { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 5px; border: 1px solid rgba(112,170,255,.23); border-radius: 50%; background: rgba(71,149,255,.1); color: var(--blue-bright); }
+        .empty-play svg { width: 16px; height: 16px; fill: currentColor; }
+        .player-empty strong { font: 700 16px "Manrope", sans-serif; }
+        .player-empty p { max-width: 350px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .player-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 17px 0 5px; }
+        .episode-eyebrow { color: var(--blue-bright); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .now-playing { display: flex; align-items: center; gap: 7px; color: #9aa4b5; font-size: 10px; font-weight: 600; }
+        .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(95,218,160,.65); }
+        h1, h2, h3, p { margin-top: 0; }
+        .player-title { margin: 0; font: 800 clamp(20px, 2.3vw, 28px)/1.2 "Manrope", sans-serif; letter-spacing: -.8px; }
+        .player-subtitle { margin: 6px 0 0; color: #a5adbc; font-size: 12px; }
+        .player-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 19px; padding: 13px 0 16px; border-bottom: 1px solid var(--line); }
+        .toolbar-group, .episode-nav { display: flex; align-items: center; gap: 8px; }
+        .soft-button, .icon-button { height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: #d4d9e2; cursor: pointer; transition: .18s ease; }
+        .soft-button { padding: 0 12px; font-size: 11px; font-weight: 600; }
+        .soft-button:hover, .icon-button:hover { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.09); }
+        .soft-button:disabled { opacity: .42; cursor: not-allowed; }
+        .soft-button svg, .icon-button svg { width: 14px; height: 14px; fill: currentColor; }
+        .source-picker { display: grid; grid-template-columns: minmax(185px, 27%) minmax(0, 1fr); margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: rgba(14,20,30,.84); }
+        .source-picker-note { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 14px 16px; border-right: 1px solid var(--line); color: #aebbd0; text-align: center; font-size: 11px; line-height: 1.55; }
+        .source-picker-note strong { color: #31b5eb; }
+        .source-picker-note small { max-width: 230px; color: #91a1b8; font-size: 10px; }
+        .track-status { color: #8d9bb0; font-size: 9px; }
+        .track-status[hidden] { display: none; }
+        .source-picker-rows { min-width: 0; }
+        .source-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; min-height: 49px; }
+        .source-row + .source-row { border-top: 1px dashed rgba(255,255,255,.09); }
+        .source-language { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; padding: 0 8px; border: 0; border-radius: 6px; color: #aebbd0; background: transparent; cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .025em; }
+        .source-language:hover { color: white; background: rgba(255,255,255,.055); }
+        .source-language.active { color: #f1f7ff; }
+        .source-language-icon { color: #9edcff; font-size: 9px; }
+        .source-options { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; padding: 7px 10px 7px 0; }
+        .source-option { min-height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 5px; color: #91a3bb; background: #111b29; cursor: pointer; font-size: 10px; font-weight: 600; transition: .16s ease; }
+        .source-option:hover:not(:disabled) { color: #eaf5ff; background: #1b2b3f; }
+        .source-option.active { border-color: rgba(57,190,236,.6); color: white; background: #209dcc; box-shadow: 0 3px 10px rgba(20,147,193,.18); }
+        .source-option:focus-visible, .source-language:focus-visible { outline: 2px solid rgba(71,177,255,.78); outline-offset: 2px; }
+        .source-option:disabled { color: #647186; cursor: not-allowed; opacity: .7; }
+        .source-options-empty { color: #77869c; font-size: 9px; }
+        .source-note { min-height: 17px; margin: 8px 0 0; color: #8290a4; font-size: 10px; }
+        .source-note.warning { color: #e2bd71; }
+        .next-episode-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #c2d7f4; background: transparent; box-shadow: inset 0 1px rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.12); backdrop-filter: blur(18px) saturate(125%); -webkit-backdrop-filter: blur(18px) saturate(125%); font-size: 11px; line-height: 1.5; }
+        .next-episode-banner[hidden] { display: none; }
+        .next-episode-message { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+        .next-episode-message svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; fill: currentColor; }
+        .dismiss-next-episode { width: 24px; height: 24px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 6px; color: #8793a5; background: transparent; cursor: pointer; font-size: 18px; line-height: 1; }
+        .dismiss-next-episode:hover { color: white; background: rgba(255,255,255,.08); }
+
+        .recommend-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(20,25,37,.92), rgba(13,16,24,.96)); }
+        .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px 17px 14px; border-bottom: 1px solid var(--line); }
+        .panel-heading h2 { margin: 0; font: 700 14px "Manrope", sans-serif; }
+        .panel-heading span { color: #738096; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .recommend-list { display: grid; gap: 1px; padding: 5px 9px 10px; }
+        .recommend-card { width: 100%; display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; gap: 11px; padding: 9px 7px; border: 0; border-radius: 10px; color: inherit; text-align: left; background: transparent; cursor: pointer; transition: background .18s; }
+        .recommend-card:hover { background: rgba(255,255,255,.055); }
+        .recommend-poster { position: relative; height: 82px; overflow: hidden; border-radius: 8px; background: linear-gradient(140deg, #3567a4, #15203c); }
+        .recommend-poster img { width: 100%; height: 100%; object-fit: cover; }
+        .recommend-poster::after { position: absolute; inset: 35% 0 0; content: ""; background: linear-gradient(transparent, rgba(0,0,0,.3)); }
+        .recommend-poster .adult-rating-badge { position: absolute; z-index: 4; top: 3px; right: 3px; padding: 2px 3px; border: 1px solid rgba(255,150,165,.48); border-radius: 3px; color: #fff; background: #e84660; font-size: 7px; font-weight: 800; line-height: 1; }
+        .recommend-poster .image-info-badges { position: absolute; z-index: 3; bottom: 3px; left: 3px; display: flex; gap: 2px; max-width: calc(100% - 4px); }
+        .recommend-poster .image-info-badge { display: inline-flex; align-items: center; min-height: 12px; padding: 1px 2px; border: 1px solid rgba(255,255,255,.1); border-radius: 2px; color: #f5f8ff; background: rgba(8,15,25,.92); font-size: 6px; font-weight: 800; line-height: 1; white-space: nowrap; }
+        .recommend-poster .image-info-episode { background: #2f8cff; }
+        .recommend-poster .image-info-dub { background: #1c5a9d; }
+        .recommend-info { min-width: 0; }
+        .recommend-title { display: -webkit-box; overflow: hidden; color: #eef1f6; font: 700 11px/1.45 "Manrope", sans-serif; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .recommend-meta { margin-top: 6px; color: #8893a5; font-size: 9px; }
+        .recommend-score { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--gold); font-size: 9px; font-weight: 700; }
+        .recommend-score svg { width: 10px; height: 10px; fill: currentColor; }
+        .recommend-loading { padding: 22px 16px; color: var(--muted); font-size: 11px; text-align: center; }
+
+        .content-section { margin-top: 30px; }
+        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+        .section-kicker { margin-bottom: 4px; color: var(--blue-bright); font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .section-heading h2 { margin: 0; font: 800 19px "Manrope", sans-serif; letter-spacing: -.4px; }
+        .section-aside { color: #8791a1; font-size: 10px; }
+        .details-card { display: grid; grid-template-columns: 146px minmax(0,1fr); gap: 23px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(115deg, rgba(18,23,34,.96), rgba(13,16,24,.96)); }
+        .anime-poster { width: 146px; height: 200px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); border-radius: 11px; background: linear-gradient(145deg, #244577, #17213c 60%, #10151e); object-fit: cover; }
+        .details-main { min-width: 0; padding: 2px 0; }
+        .details-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+        .details-heading h2 { margin: 0; font: 800 22px/1.25 "Manrope", sans-serif; letter-spacing: -.6px; }
+        .rating-pill { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(243,201,108,.19); border-radius: 9px; color: var(--gold); background: rgba(243,201,108,.07); font-size: 11px; font-weight: 800; }
+        .rating-pill svg { width: 13px; height: 13px; fill: currentColor; }
+        .meta-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
+        .meta-chip { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: #a9b1bf; background: transparent; font-size: 9px; font-weight: 600; }
+        .meta-chip.status { border-color: rgba(95,218,160,.16); color: #88dbb2; background: rgba(95,218,160,.06); }
+        .genre-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 13px; }
+        .genre-chip { padding: 5px 9px; border-radius: 99px; color: #a9caff; background: rgba(71,149,255,.1); font-size: 9px; font-weight: 600; }
+        .description { max-width: 850px; margin: 0; color: #a2aaba; font-size: 11px; line-height: 1.8; }
+
+        .episode-section { padding: 19px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .episode-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .episode-toolbar[hidden] { display: none; }
+        .episode-range, .episode-find { min-height: 32px; border: 1px solid var(--line); border-radius: 7px; color: #b7bfcc; background: transparent; font: 600 10px "Manrope", sans-serif; }
+        .episode-range { min-width: 116px; padding: 0 9px; }
+        .episode-range option { color: #b7bfcc; background: #101722; }
+        .episode-find { width: 150px; padding: 0 10px; }
+        .episode-find::placeholder { color: #7f8a9c; }
+        .episode-range:focus-visible, .episode-find:focus-visible { outline: 2px solid rgba(92,158,255,.7); outline-offset: 2px; }
+        .episode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+        .episode-empty { grid-column: 1 / -1; margin: 0; padding: 10px 2px; color: #8791a1; font-size: 11px; }
+        .episode-card { min-width: 0; min-height: 44px; display: grid; place-items: center; padding: 7px; border: 1px solid var(--line); border-radius: 9px; color: #b7bfcc; background: rgba(255,255,255,.025); text-align: center; cursor: pointer; transition: .18s ease; }
+        .episode-card:hover { border-color: rgba(92,158,255,.3); background: rgba(71,149,255,.07); }
+        .episode-card.active { border-color: rgba(71,149,255,.55); color: white; background: linear-gradient(125deg, rgba(43,111,201,.23), rgba(40,81,141,.13)); }
+        .episode-number { color: #7f8a9c; font: 800 12px "Manrope", sans-serif; }
+        .episode-card.active .episode-number { color: var(--blue-bright); }
+
+        .comments-section { display: grid; grid-template-columns: minmax(0,1fr) 315px; align-items: start; gap: 22px; }
+        .comments-main, .comment-form-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .comments-main { padding: 18px; }
+        .comments-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+        .comments-count { color: #8390a4; font-size: 10px; }
+        .comment-sort { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; color: #c0c8d3; background: #151a25; outline: none; font-size: 10px; }
+        .comment-list { display: grid; gap: 16px; padding-top: 16px; }
+        .comment { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 10px; }
+        .comment-avatar { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(104,166,255,.18); border-radius: 50%; color: #a9cbff; background: linear-gradient(145deg, rgba(71,149,255,.2), rgba(71,149,255,.08)); font-size: 10px; font-weight: 800; }
+        .comment-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+        .comment-name { color: #e7ebf2; font-size: 10px; font-weight: 700; }
+        .comment-time { color: #707c90; font-size: 9px; }
+        .comment-body { margin: 5px 0 7px; color: #a5adba; font-size: 10px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .comment-like { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; color: #788598; background: none; font-size: 9px; cursor: pointer; }
+        .comment-like:hover, .comment-like.liked { color: #7db2ff; }
+        .comment-like svg { width: 11px; height: 11px; fill: currentColor; }
+        .empty-comments { padding: 24px 5px; color: #8591a4; font-size: 11px; text-align: center; }
+        .comment-form-card { padding: 17px; }
+        .comment-form-card h3 { margin: 0 0 5px; font: 700 13px "Manrope", sans-serif; }
+        .form-hint { margin: 0 0 14px; color: #7f8a9c; font-size: 9px; line-height: 1.6; }
+        .comment-form { display: grid; gap: 9px; }
+        .comment-form input, .comment-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 9px; outline: none; padding: 10px 11px; color: white; background: transparent; font-size: 10px; }
+        .comment-form input:focus, .comment-form textarea:focus { border-color: rgba(71,149,255,.5); }
+        .comment-form textarea { min-height: 106px; resize: vertical; line-height: 1.6; }
+        .comment-form input::placeholder, .comment-form textarea::placeholder { color: #6f7b8e; }
+        .submit-comment { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9px; color: white; background: linear-gradient(100deg, #337ee2, #2867c1); font-size: 10px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(39,105,201,.17); }
+        .submit-comment:hover { filter: brightness(1.1); }
+        .submit-comment svg { width: 13px; height: 13px; fill: currentColor; }
+        .local-note { display: flex; align-items: start; gap: 7px; margin: 12px 0 0; color: #6f7b8e; font-size: 8px; line-height: 1.55; }
+        .local-note svg { width: 12px; height: 12px; flex: 0 0 auto; margin-top: 1px; fill: currentColor; }
+        .toast { position: fixed; z-index: 30; right: 22px; bottom: 22px; max-width: min(360px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid rgba(255,255,255,.11); border-radius: 10px; color: #edf3fc; background: #172131; box-shadow: 0 15px 40px rgba(0,0,0,.38); font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .site-footer {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin-top: 32px;
+            border-top: 1px solid rgba(190, 177, 255, .15);
+            background: url("../voidanime_login/background.jpg") center 48% / cover no-repeat;
+        }
+        .site-footer-inner { width: min(1420px, calc(100% - 48px)); margin: 0 auto; padding: 30px 0 22px; }
+        .site-footer-top, .site-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .site-footer-brand-block p { margin: 9px 0 0; color: rgba(210, 205, 231, .58); font-size: 11px; }
+        .site-footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #f5f4fb; font: 800 19px/1 "Manrope", sans-serif; letter-spacing: -.7px; }
+        .site-footer-brand > span:last-child > span { color: #fff; }
+        .site-footer-join { min-height: 38px; display: inline-flex; align-items: center; gap: 17px; padding: 0 15px; border: 1px solid rgba(190, 177, 255, .23); border-radius: 999px; color: #f6f4ff; background: rgba(17, 14, 30, .72); font-size: 11px; font-weight: 600; transition: border-color .2s, background .2s, transform .2s; }
+        .site-footer-join:hover { transform: translateY(-1px); border-color: rgba(171, 151, 255, .6); background: rgba(54, 41, 105, .58); }
+        .site-footer-join svg { width: 12px; height: 12px; fill: #b8aaff; }
+        .site-footer-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 23px; }
+        .site-footer-links a { color: rgba(199, 192, 222, .7); font-size: 10px; transition: color .2s; }
+        .site-footer-links a:hover { color: white; }
+        .site-footer-bottom { margin-top: 19px; padding-top: 13px; border-top: 1px solid rgba(190, 177, 255, .1); color: rgba(187, 179, 214, .48); font-size: 9px; }
+
+        /* Void's black surface with restrained violet highlights. */
+        .site-header { background: rgba(5,5,5,.94); }
+        .player-frame { border-color: rgba(255,255,255,.1); background: #000; box-shadow: 0 22px 60px rgba(0,0,0,.55); }
+        .player-frame iframe { background: #000; }
+        .player-empty { background: radial-gradient(circle at 50% 35%, rgba(112,83,255,.08), transparent 38%), #050505; }
+        .empty-play { border-color: rgba(139,114,255,.3); background: rgba(112,83,255,.1); color: #a897ff; }
+        .episode-eyebrow, .section-kicker { color: #a897ff; }
+        .recommend-panel, .details-card {
+            border-color: rgba(255,255,255,.17);
+            background: transparent;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+            backdrop-filter: blur(18px) saturate(100%);
+            -webkit-backdrop-filter: blur(18px) saturate(100%);
+        }
+        .source-picker, .episode-section, .comments-main, .comment-form-card {
+            border-color: rgba(255,255,255,.13);
+            background: transparent;
+            box-shadow: inset 0 1px rgba(255,255,255,.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .recommend-poster { background: linear-gradient(140deg, #3b315e, #17151f); }
+        .anime-poster { background: linear-gradient(145deg, #332854, #17151f 60%, #101012); }
+        .meta-chip.status { border-color: rgba(139,114,255,.2); color: #b9aaff; background: rgba(112,83,255,.07); }
+        .genre-chip { color: #d0c7ff; background: rgba(112,83,255,.12); }
+        .episode-card:hover { border-color: rgba(139,114,255,.34); background: rgba(112,83,255,.07); }
+        .episode-card.active { border-color: rgba(139,114,255,.58); background: linear-gradient(125deg, rgba(91,66,184,.2), rgba(43,35,77,.12)); }
+        .episode-card.active .episode-number { color: #b9aaff; }
+        .comment-avatar { border-color: rgba(139,114,255,.22); color: #c4b8ff; background: linear-gradient(145deg, rgba(112,83,255,.2), rgba(112,83,255,.08)); }
+        .submit-comment { background: linear-gradient(100deg, #6949e8, #5238bd); box-shadow: 0 6px 16px rgba(64,46,153,.2); }
+
+        @media (max-width: 1060px) {
+            .watch-layout { grid-template-columns: minmax(0,1fr) 280px; gap: 16px; }
+            .header-inner { gap: 24px; }
+            .main-nav { gap: 18px; }
+            .comments-section { grid-template-columns: minmax(0,1fr) 280px; gap: 16px; }
+        }
+        @media (max-width: 780px) {
+            .site-header { height: 64px; }
+            .header-inner, .page { width: min(100% - 32px, 680px); }
+            .header-inner { gap: 18px; }
+            .main-nav { display: none; }
+            .header-search { width: min(220px, 38vw); }
+            .watch-layout { grid-template-columns: minmax(0,1fr); }
+            .recommend-panel { margin-top: 24px; }
+            .recommend-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .recommend-card { grid-template-columns: 54px minmax(0,1fr); }
+            .recommend-poster { height: 70px; }
+            .details-card { grid-template-columns: 112px minmax(0,1fr); gap: 16px; padding: 15px; }
+            .anime-poster { width: 112px; height: 158px; }
+            .comments-section { grid-template-columns: minmax(0,1fr); }
+            .comment-form-card { order: -1; }
+            .comment-form { grid-template-columns: 1fr 1fr; }
+            .comment-form textarea, .submit-comment { grid-column: 1 / -1; }
+        }
+        @media (max-width: 520px) {
+            .header-inner, .page { width: calc(100% - 24px); }
+            .brand { font-size: 18px; }
+            .header-inner { gap: 10px; }
+            .header-search { width: 34px; margin-left: auto; }
+            .header-search input { height: 35px; padding: 0; border-color: transparent; color: transparent; background: transparent; }
+            .header-search input::placeholder { color: transparent; }
+            .header-search svg { left: 10px; pointer-events: none; }
+            .header-search:focus-within { position: absolute; right: 54px; width: calc(100% - 155px); }
+            .header-search:focus-within input { padding: 0 10px 0 33px; border-color: rgba(71,149,255,.5); color: white; background: #121723; }
+            .header-search:focus-within input::placeholder { color: #758196; }
+            .profile-button { width: 32px; height: 32px; }
+            .page { padding: 18px 0 30px; }
+            .breadcrumbs { margin-bottom: 13px; font-size: 9px; }
+            .player-frame { border-radius: 11px; }
+            .player-topline { margin-top: 13px; }
+            .player-title { font-size: 20px; }
+            .player-subtitle { font-size: 10px; }
+            .player-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; padding: 12px 0; }
+            .toolbar-group { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+            .soft-button { padding: 0 9px; font-size: 10px; }
+            .source-picker { grid-template-columns: minmax(0, 1fr); }
+            .source-picker-note { align-items: flex-start; padding: 11px 13px; border-right: 0; border-bottom: 1px solid var(--line); text-align: left; }
+            .source-picker-note small { max-width: none; }
+            .source-row { grid-template-columns: 65px minmax(0, 1fr); }
+            .source-options { gap: 4px; padding-right: 6px; }
+            .source-option { min-height: 29px; padding: 0 8px; font-size: 9px; }
+            .source-note { margin-top: 7px; }
+            .content-section { margin-top: 24px; }
+            .section-heading h2 { font-size: 17px; }
+            .details-card { grid-template-columns: 82px minmax(0,1fr); gap: 12px; padding: 12px; }
+            .anime-poster { width: 82px; height: 122px; border-radius: 8px; }
+            .details-heading { flex-direction: column-reverse; align-items: start; gap: 7px; }
+            .details-heading h2 { font-size: 16px; }
+            .rating-pill { padding: 5px 7px; font-size: 9px; }
+            .meta-chips { gap: 5px; margin: 8px 0 9px; }
+            .meta-chip { padding: 4px 6px; font-size: 8px; }
+            .genre-list { gap: 4px; margin-bottom: 8px; }
+            .genre-chip { padding: 4px 7px; font-size: 8px; }
+            .description { font-size: 10px; line-height: 1.65; }
+            .episode-section { padding: 12px; }
+            .episode-find { width: 132px; }
+            .episode-grid { gap: 6px; }
+            .episode-card { min-height: 42px; }
+            .recommend-list { grid-template-columns: 1fr; }
+            .recommend-card { grid-template-columns: 55px minmax(0,1fr); }
+            .recommend-poster { height: 66px; }
+            .comments-main { padding: 13px; }
+            .comment-form-card { padding: 14px; }
+            .comment-form { grid-template-columns: 1fr; }
+            .comment-form textarea, .submit-comment { grid-column: auto; }
+            .toast { right: 12px; bottom: 12px; }
+        }
+        @media (max-width: 520px) {
+            .site-footer { margin-top: 24px; }
+            .site-footer-inner { width: calc(100% - 24px); padding: 24px 0 18px; }
+            .site-footer-top { align-items: flex-start; flex-direction: column; gap: 18px; }
+            .site-footer-links { gap: 12px 18px; margin-top: 20px; }
+            .site-footer-bottom { align-items: flex-start; flex-direction: column; gap: 6px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+        .player-column { position: relative; z-index: 10; }
+        .player-actions { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; min-height: 43px; padding: 5px 8px; border-bottom: 1px solid var(--line); background: rgba(0,0,0,.35); }
+        .player-action-settings, .player-action-links { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+        .player-actions .episode-nav { gap: 4px; }
+        .player-action { min-height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 4px; border: 0; border-radius: 5px; color: #9eacc2; background: transparent; cursor: pointer; font-size: 10px; white-space: nowrap; transition: color .16s, background .16s; }
+        .player-action:hover { color: #fff; background: rgba(255,255,255,.07); }
+        .player-action:disabled { opacity: .38; cursor: not-allowed; }
+        .player-action svg { width: 12px; height: 12px; fill: currentColor; }
+        .player-action[aria-pressed="true"] { color: #c5d7f3; }
+        .player-action.toggle-action[aria-pressed="false"] { color: #768198; }
+        .action-check { color: #63a9ff; font-weight: 800; }
+        .toggle-action[aria-pressed="false"] .action-check { color: #6f7787; }
+        .action-glyph { color: #8fbaff; font-size: 13px; line-height: 1; }
+        .watch-layout.player-expanded { grid-template-columns: minmax(0, 1fr); }
+        .watch-layout.player-expanded .recommend-panel { display: none; }
+        .lights-off-overlay { position: fixed; z-index: 9; inset: 0; background: rgba(0,0,0,.76); pointer-events: none; }
+        .lights-off-overlay[hidden] { display: none; }
+        .player-column .player-toolbar { margin-top: 12px; }
+        @media (max-width: 700px) {
+            .player-actions { align-items: flex-start; flex-direction: column; gap: 3px; padding: 7px 4px; }
+            .player-action-settings, .player-action-links { width: 100%; gap: 2px 6px; }
+            .player-action-links { justify-content: flex-end; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../site-header.css?v=20261224-gap-fix">
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+    <style>
+        @media (min-width: 601px) {
+            .site-global-watch-header .site-global-inner {
+                margin-left: 56px !important;
+                padding-left: 0 !important;
+                gap: 0 !important;
+            }
+            .site-global-watch-header #siteMenuButtonMount {
+                display: none !important;
+            }
+            .site-global-watch-header .site-global-logo {
+                margin-left: 0 !important;
+                padding-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../home/index.html" aria-label="HentaiCosmic home">
+                <span class="brand-name">Hentai<span>Cosmic</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../home/index.html">Home</a>
+                <a href="../home/index.html#trending">Browse hentai</a>
+                <a href="../home/index.html#popular">Popular</a>
+            </nav>
+            <div class="header-search" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 3a7.8 7.8 0 1 0 4.85 13.9l4.23 4.22 1.42-1.41-4.23-4.23A7.8 7.8 0 0 0 10.8 3Zm0 2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6Z"/></svg>
+                <input id="siteSearch" type="search" placeholder="Search hentai" aria-label="Search hentai" aria-autocomplete="list" aria-controls="siteSearchResults" aria-expanded="false" autocomplete="off">
+                <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="Hentai search results" hidden></div>
+            </div>
+            <a class="profile-button" href="../voidanime_login/index.html" aria-label="Sign in">AV</a>
+        </div>
+    </header>
+
+    <main class="page">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../home/index.html">Home</a><span class="crumb-separator">/</span>
+            <a href="../home/index.html#trending">Hentai</a><span class="crumb-separator">/</span>
+            <span id="breadcrumbTitle">Now playing</span>
+        </nav>
+
+        <div class="watch-layout">
+            <section class="player-column" aria-label="Video player">
+                <div class="player-frame">
+                    <iframe id="videoPlayer" title="Hentai video player" src="about:blank" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                    <video id="hanimuVideo" title="Hentai video player" controls playsinline preload="metadata" hidden></video>
+                    <div class="player-empty" id="playerEmpty" role="status">
+                        <span class="empty-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.7c0-.8.9-1.3 1.6-.9l9.2 5.3c.7.4.7 1.4 0 1.8l-9.2 5.3c-.7.4-1.6-.1-1.6-.9V5.7Z"/></svg></span>
+                        <strong id="emptyTitle">Stream not connected yet</strong>
+                        <p id="emptyMessage">Add an authorized episode source to start watching. Your player layout is ready.</p>
+                    </div>
+                </div>
+
+                <div class="player-actions" aria-label="Playback options">
+                    <div class="player-action-settings">
+                        <button class="player-action" id="expandPlayerBtn" type="button" aria-pressed="false"><span class="action-glyph" aria-hidden="true">⛶</span> Expand</button>
+                        <button class="player-action toggle-action" type="button" data-playback-setting="autoplay" aria-pressed="true"><span class="action-check" aria-hidden="true">✓</span> Auto Play</button>
+                        <button class="player-action toggle-action" type="button" data-playback-setting="autoNext" aria-pressed="true"><span class="action-check" aria-hidden="true">✓</span> Auto Next</button>
+                        <button class="player-action toggle-action" type="button" data-playback-setting="autoSkip" aria-pressed="true" title="Skips when intro or outro timing data is available"><span class="action-check" aria-hidden="true">✓</span> Auto Skip</button>
+                        <button class="player-action" id="lightsBtn" type="button" aria-pressed="false"><span class="action-glyph" aria-hidden="true">☼</span> Light</button>
+                        <div class="episode-nav">
+                            <button class="player-action" id="previousBtn" type="button" aria-label="Play previous episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm12.2 1.6v10.8c0 .8-.9 1.3-1.6.9l-8.2-5.4a1.1 1.1 0 0 1 0-1.8l8.2-5.4c.7-.4 1.6.1 1.6.9Z"/></svg> Prev</button>
+                            <button class="player-action" id="nextBtn" type="button" aria-label="Play next episode">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5.8 6.6v10.8c0 .8.9 1.3 1.6.9l8.2-5.4a1.1 1.1 0 0 0 0-1.8L7.4 5.7c-.7-.4-1.6.1-1.6.9Z"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="player-action-links">
+                        <button class="player-action" id="addToListBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Zm0 2v12.8l6-3 6 3V5H6Z"/></svg><span>Add to list</span></button>
+                    </div>
+                </div>
+
+                <div class="player-topline">
+                    <span class="episode-eyebrow" id="episodeEyebrow">Season 1 · Episode 1</span>
+                    <span class="now-playing"><span class="live-dot"></span><span id="playbackState">Ready to play</span></span>
+                </div>
+                <h1 class="player-title" id="animeTitle">Loading hentai…</h1>
+                <p class="player-subtitle" id="episodeTitle">Episode 1</p>
+
+                <div class="player-toolbar">
+                    <div class="toolbar-group">
+                        <button class="soft-button" id="retryStreamBtn" type="button">Retry stream</button>
+                        <button class="icon-button" id="shareBtn" type="button" aria-label="Copy watch link" title="Copy watch link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2.1.8l-7-4.1a3.1 3.1 0 0 0 0-1.6l7-4.1a3 3 0 1 0-.9-1.7l-7 4.1a3 3 0 1 0 0 5l7 4.1a3 3 0 1 0 3-2.5Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="source-note" id="sourceNote" aria-live="polite"></p>
+                <div class="next-episode-banner" id="nextEpisodeBanner" role="group" aria-label="Next episode schedule" hidden>
+                    <span class="next-episode-message">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.17-1.8H9.83A2.2 2.2 0 0 0 12 22Zm7-5.1-1.45-1.6V10a5.56 5.56 0 0 0-4.55-5.47V3a1 1 0 0 0-2 0v1.53A5.56 5.56 0 0 0 6.45 10v5.3L5 16.9V19h14v-2.1Z"/></svg>
+                        <span id="nextEpisodeMessage"></span>
+                    </span>
+                    <button class="dismiss-next-episode" id="dismissNextEpisode" type="button" aria-label="Dismiss next episode schedule">×</button>
+                </div>
+            </section>
+
+            <aside class="recommend-panel" aria-labelledby="recommendHeading">
+                <div class="panel-heading"><h2 id="recommendHeading">You may also like</h2><span>For you</span></div>
+                <div class="recommend-list" id="recommendList" aria-live="polite">
+                    <div class="recommend-loading">Finding your next favorite…</div>
+                </div>
+            </aside>
+        </div>
+
+        <section class="content-section" aria-labelledby="episodesHeading">
+            <div class="section-heading">
+                <div><div class="section-kicker">Keep watching</div><h2 id="episodesHeading">Episodes</h2></div>
+                <span class="section-aside" id="episodeCount">Checking released episodes…</span>
+            </div>
+            <div class="episode-section">
+                <div class="episode-toolbar" id="episodeToolbar" hidden>
+                    <label class="sr-only" for="episodeRange">Episode range</label>
+                    <select class="episode-range" id="episodeRange" aria-label="Episode range"></select>
+                    <label class="sr-only" for="episodeNumber">Find episode number</label>
+                    <input class="episode-find" id="episodeNumber" type="number" min="1" step="1" inputmode="numeric" placeholder="Find number" aria-label="Find episode number">
+                </div>
+                <div class="episode-grid" id="episodeGrid" aria-label="Season 1 episodes"></div>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="detailsHeading">
+            <div class="section-heading">
+                <div><div class="section-kicker">The series</div><h2 id="detailsHeading">Hentai information</h2></div>
+                <span class="section-aside" id="detailStatus">Details</span>
+            </div>
+            <article class="details-card">
+                <img class="anime-poster" id="animePoster" alt="Hentai poster" hidden>
+                <div class="details-main">
+                    <div class="details-heading">
+                        <h2 id="detailsTitle">Loading hentai…</h2>
+                        <span class="rating-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6 6.6 1-4.8 4.7 1.1 6.7-5.8-3.2-5.8 3.2 1.1-6.7-4.8-4.7 6.6-1z"/></svg><span id="animeScore">N/A</span></span>
+                    </div>
+                    <div class="meta-chips" id="metaChips"></div>
+                    <div class="genre-list" id="genreList"></div>
+                    <p class="description" id="animeDescription"></p>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <div class="site-footer-brand-block">
+                    <a class="site-footer-brand" href="../home/index.html" aria-label="HentaiCosmic home">
+                        <span>Hentai<span>Cosmic</span></span>
+                    </a>
+                    <p>Find your next favorite hentai and make it a good watch night.</p>
+                </div>
+                <a class="site-footer-join" href="../voidanime_login/index.html">
+                    <span>Join now</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+            </div>
+            <nav class="site-footer-links" aria-label="Footer navigation">
+                <a href="../home/index.html">Home</a>
+                <a href="../home/index.html#trending">Trending</a>
+                <a href="../home/index.html#latest">Latest</a>
+                <a href="../home/index.html#popular">Popular</a>
+                <a href="../voidanime_dmca/DMCa.html">DMCA</a>
+                <a href="../voidanime_terms/terms.html">Terms</a>
+            </nav>
+            <div class="site-footer-bottom">
+                <span>© 2026 HentaiCosmic. All rights reserved.</span>
+                <span>Streams are provided by third-party services.</span>
+            </div>
+        </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="lights-off-overlay" id="lightsOffOverlay" hidden aria-hidden="true"></div>
+
+    <script src="../home/js/api.js?v=20261215-hanimu"></script>
+    <script src="../home/js/anime-card-metadata.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.3/dist/hls.min.js" crossorigin="anonymous"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const watchPathParts = window.location.pathname.split("/").filter(Boolean);
+        const rawPathSource = String(watchPathParts[1] || "").toLowerCase();
+        const pathHasSource = ["anilist", "mal", "anikoto", "hanimu", "hentaidb"].includes(rawPathSource);
+        const pathSource = rawPathSource === "hentaidb" ? "hanimu" : pathHasSource ? rawPathSource : "anilist";
+        const pathAnimeId = watchPathParts[pathHasSource ? 2 : 1] || "";
+        const pathEpisode = Number(watchPathParts[pathHasSource ? 3 : 2]) || 0;
+        const validPathAnimeId = ["anikoto", "hanimu"].includes(pathSource)
+            ? /^[A-Za-z0-9_-]{1,180}$/.test(pathAnimeId)
+            : /^\d+$/.test(pathAnimeId);
+        const pathWatchRoute = watchPathParts[0] === "watch" && validPathAnimeId &&
+            Number.isInteger(pathEpisode) && pathEpisode >= 1 && pathEpisode <= 10000
+            ? { source: pathSource, id: pathAnimeId, episode: pathEpisode }
+            : null;
+        const rawQuerySource = String(params.get("idSource") || (params.get("mal") ? "mal" : "anilist")).toLowerCase();
+        const requestedQuerySource = rawQuerySource === "hentaidb" ? "hanimu" : rawQuerySource;
+        const querySource = ["anilist", "mal", "anikoto", "hanimu"].includes(requestedQuerySource) ? requestedQuerySource : "anilist";
+        const queryAnimeId = params.get("id") || params.get("mal") || "";
+        const queryEpisode = Number(params.get("episode")) || 1;
+        const validQueryAnimeId = ["anikoto", "hanimu"].includes(querySource)
+            ? /^[A-Za-z0-9_-]{1,180}$/.test(queryAnimeId)
+            : /^\d+$/.test(queryAnimeId);
+        let compactWatchRoute = pathWatchRoute || (validQueryAnimeId
+            ? { source: querySource, id: queryAnimeId, episode: queryEpisode }
+            : null);
+        let idSource = params.get("idSource") ? requestedQuerySource : compactWatchRoute?.source || (params.get("mal") ? "mal" : "anilist");
+        const anime = {
+            id: params.get("id") || compactWatchRoute?.id || params.get("mal") || "unknown",
+            malId: params.get("mal") || (idSource === "mal" ? compactWatchRoute?.id : "") || "",
+            tmdbId: params.get("tmdb") || "",
+            tmdbSeason: params.get("season") || "1",
+            idSource,
+            title: params.get("title") || (compactWatchRoute ? "Anime " + compactWatchRoute.id : "Anime details unavailable"),
+            poster: params.get("poster") || "",
+            description: params.get("description") || "",
+            score: params.get("score") || "N/A",
+            year: params.get("year") || "N/A",
+            format: params.get("format") || "Anime",
+            episodes: Number(params.get("episodes")) || 0,
+            status: String(params.get("status") || "UNKNOWN").toUpperCase(),
+            nextAiringEpisode: Number(params.get("nextEpisode")) || 0,
+            genres: (params.get("genres") || "").split(",").map((genre) => genre.trim()).filter(Boolean)
+        };
+        const megaPlay = { name: "MegaPlay", origin: "https://megaplay.buzz" };
+        // A file:// page has no same-origin server route. When the prototype is opened
+        // directly from disk, use the project's local metadata proxy explicitly.
+        const anikotoApi = window.location.protocol === "file:"
+            ? "http://127.0.0.1:8765/catalog-meta/anikoto"
+            : "/catalog-meta/anikoto";
+        const reanimeApi = window.location.protocol === "file:"
+            ? "http://127.0.0.1:8765/catalog-meta/reanime"
+            : "/catalog-meta/reanime";
+        const hanimuStreamApi = window.location.protocol === "file:"
+            ? "http://127.0.0.1:8765/catalog-meta/hanimu"
+            : "/catalog-meta/hanimu";
+        const anikotoCacheTtl = 30 * 60 * 1000;
+        const anikotoSeriesCacheTtl = 6 * 60 * 60 * 1000;
+        const anikotoCacheVersion = "v5";
+        const anikotoSeriesRequests = new Map();
+        const anikotoCatalogRequests = new Map();
+        let anikotoEmbedHosts = new Set();
+        const reanimeCandidateCache = new Map();
+        const reanimeRequests = new Map();
+        let reanimeIdentityPromise = null;
+        let resolvedReanimeIdentity = null;
+        const episodeTitles = [];
+        const episodeRangeSize = 50;
+        let episodeRangeStart = 1;
+        function createEpisodeList(count) {
+            const safeCount = Math.max(0, Math.min(Math.floor(Number(count) || 0), 10000));
+            return Array.from({ length: safeCount }, (_, index) => ({
+                number: index + 1,
+                title: episodeTitles[index] || "Episode " + (index + 1)
+            }));
+        }
+        let episodes = createEpisodeList(1);
+        let episodeReleaseState = "checking";
+        let currentEpisode = 0;
+        let requestedPartyEpisode = Number(params.get("episode")) || compactWatchRoute?.episode || 0;
+        let currentLanguage = "sub";
+        let currentProviderCandidate = 0;
+        let attemptedLanguages = new Set(["sub"]);
+        const trackAvailability = new Map();
+        const episodeEmbedIds = new Map();
+        let trackStatusText = "Checking tracks…";
+        let trackLookupPending = true;
+        let providerFallbackTimer = null;
+        let playbackAttemptSequence = 0;
+        let currentPlayerOrigin = megaPlay.origin;
+        let currentHanimuHls = null;
+        let toastTimer;
+        let savedProfileSettings = {};
+        try { savedProfileSettings = JSON.parse(localStorage.getItem("voidanime-settings") || "{}"); } catch { savedProfileSettings = {}; }
+        let playbackSourcePreference = savedProfileSettings.playbackSource || "auto";
+        const playbackSettings = {
+            autoplay: savedProfileSettings.autoplay ?? true,
+            autoNext: savedProfileSettings.autoNext ?? true,
+            autoSkip: savedProfileSettings.autoSkip ?? true
+        };
+        const savedListKey = "voidanime-watch-list";
+        let autoNextTriggeredFor = null;
+        const $ = (selector) => document.querySelector(selector);
+
+        function savePlaybackSettings() {
+            savedProfileSettings = { ...savedProfileSettings, ...playbackSettings };
+            try { localStorage.setItem("voidanime-settings", JSON.stringify(savedProfileSettings)); }
+            catch { showToast("Playback setting could not be saved in this browser"); }
+        }
+
+        function renderPlaybackSettings() {
+            document.querySelectorAll("[data-playback-setting]").forEach((button) => {
+                const enabled = Boolean(playbackSettings[button.dataset.playbackSetting]);
+                button.setAttribute("aria-pressed", String(enabled));
+                button.classList.toggle("is-on", enabled);
+            });
+        }
+
+        function readSavedAnimeList() {
+            try {
+                const items = JSON.parse(localStorage.getItem(savedListKey) || "[]");
+                return Array.isArray(items) ? items : [];
+            } catch { return []; }
+        }
+
+        function matchesCurrentAnime(item) {
+            const hasStableId = anime.id && anime.id !== "unknown" && item.id && String(item.id) !== "unknown";
+            return hasStableId
+                ? String(item.id) === String(anime.id) && item.idSource === anime.idSource
+                : String(item.title || "").toLowerCase() === anime.title.toLowerCase();
+        }
+
+        function isAnimeSaved() {
+            return readSavedAnimeList().some(matchesCurrentAnime);
+        }
+
+        let lastContinueSaveAt = 0;
+        function saveContinueProgress(positionSeconds, durationSeconds, completed = false) {
+            const episode = episodes[currentEpisode];
+            if (!episode || !anime.title) return;
+            const episodeNumber = Number(episode.number) || 1;
+            const now = Date.now();
+            const continueKey = "voidanime-continue-watching";
+            let records = [];
+            try {
+                const value = JSON.parse(localStorage.getItem(continueKey) || "[]");
+                records = Array.isArray(value) ? value : [];
+            } catch { records = []; }
+            let shouldPersistContinue = true;
+            const matches = (item) => {
+                if (anime.malId && Number(item.malId) === Number(anime.malId)) return true;
+                if (anime.id && anime.id !== "unknown" && String(item.id) === String(anime.id) && item.idSource === anime.idSource) return true;
+                return String(item.title || "").toLowerCase() === String(anime.title).toLowerCase();
+            };
+            if (completed) {
+                const historyKey = "voidanime-watch-history";
+                let history = [];
+                try {
+                    const value = JSON.parse(localStorage.getItem(historyKey) || "[]");
+                    history = Array.isArray(value) ? value : [];
+                } catch { history = []; }
+                const entry = {
+                    id: anime.id, idSource: anime.idSource, malId: Number(anime.malId) || null,
+                    title: anime.title, episode: episodeNumber, completedAt: now
+                };
+                history = history.filter((item) => !(matches(item) && Number(item.episode) === episodeNumber));
+                history.unshift(entry);
+                try { localStorage.setItem(historyKey, JSON.stringify(history.slice(0, 500))); } catch {}
+                const totalEpisodes = Number(anime.episodes) || episodes.length;
+                if (episodeNumber >= totalEpisodes) {
+                    records = records.filter((item) => !matches(item));
+                } else {
+                    records = records.filter((item) => !matches(item));
+                    records.unshift({
+                        id: anime.id, idSource: anime.idSource, malId: Number(anime.malId) || null,
+                        title: anime.title, poster: anime.poster, episode: episodeNumber + 1,
+                        positionSeconds: 0, durationSeconds: 0, progress: 0, updatedAt: now, origin: "local",
+                        readyAfterCompletion: true
+                    });
+                }
+            } else {
+                const existing = records.find(matches) || {};
+                let time = Math.max(0, Number(positionSeconds) || 0);
+                let duration = Math.max(0, Number(durationSeconds) || 0);
+                if (time === 0 && duration === 0 && Number(existing.episode) === episodeNumber) {
+                    time = Math.max(0, Number(existing.positionSeconds) || 0);
+                    duration = Math.max(0, Number(existing.durationSeconds) || 0);
+                }
+                if (time === 0 && duration === 0 && existing.readyAfterCompletion !== true) {
+                    shouldPersistContinue = false;
+                } else {
+                    records = records.filter((item) => !matches(item));
+                    records.unshift({
+                        ...existing,
+                        id: anime.id, idSource: anime.idSource, malId: Number(anime.malId) || null,
+                        title: anime.title, poster: anime.poster, episode: episodeNumber,
+                        positionSeconds: time, durationSeconds: duration,
+                        progress: duration ? Math.max(0, Math.min(1, time / duration)) : 0,
+                        updatedAt: now, origin: "local",
+                        readyAfterCompletion: existing.readyAfterCompletion === true && time === 0
+                    });
+                }
+            }
+            if (shouldPersistContinue) {
+                try { localStorage.setItem(continueKey, JSON.stringify(records.slice(0, 100))); } catch {}
+            }
+            const saved = readSavedAnimeList();
+            const savedItem = saved.find(matchesCurrentAnime);
+            if (savedItem) {
+                const totalEpisodes = Number(anime.episodes) || episodes.length;
+                savedItem.status = completed && episodeNumber >= totalEpisodes ? "watched" : "watching";
+                savedItem.progress = Math.max(Number(savedItem.progress) || 0, completed ? episodeNumber : Math.max(0, episodeNumber - 1));
+                savedItem.malId = Number(anime.malId) || savedItem.malId || null;
+                try { localStorage.setItem(savedListKey, JSON.stringify(saved)); } catch {}
+            }
+        }
+
+        function renderSavedListButton() {
+            const button = $("#addToListBtn");
+            const saved = isAnimeSaved();
+            button.setAttribute("aria-pressed", String(saved));
+            button.querySelector("span").textContent = saved ? "In watch list" : "Add to list";
+        }
+
+        function updateEpisodeReleaseLabels() {
+            const sectionCount = $("#episodeCount");
+            const metaCount = $("#metaChips [data-release-count]");
+            let label;
+
+            if (episodeReleaseState === "checking") {
+                label = "Checking released episodes…";
+            } else if (episodeReleaseState === "unavailable") {
+                label = "Release information unavailable";
+            } else {
+                const count = episodes.length;
+                label = count + " episode" + (count === 1 ? "" : "s") + " released";
+            }
+
+            if (sectionCount) {
+                sectionCount.textContent = episodeReleaseState === "available"
+                    ? "Season 1 · " + label
+                    : label;
+            }
+            if (metaCount) metaCount.textContent = label;
+        }
+
+        function setReleasedEpisodeList(nextEpisodes) {
+            const previousEpisodeNumber = Number(episodes[currentEpisode]?.number) || 1;
+            const byNumber = new Map();
+            nextEpisodes.forEach((episode) => {
+                const number = Number(episode.number);
+                if (!Number.isFinite(number) || number < 1 || byNumber.has(number)) return;
+                byNumber.set(number, {
+                    number,
+                    title: episode.title || episodeTitles[number - 1] || "Episode " + number
+                });
+            });
+
+            const currentNumber = requestedPartyEpisode || episodes[currentEpisode]?.number || 1;
+            episodes = [...byNumber.values()].sort((a, b) => a.number - b.number);
+            episodeReleaseState = "available";
+            const selectedIndex = episodes.findIndex((episode) => episode.number === currentNumber);
+            currentEpisode = selectedIndex >= 0 ? selectedIndex : 0;
+            if (selectedIndex >= 0) requestedPartyEpisode = 0;
+            episodeRangeStart = getEpisodeRangeStart(episodes[currentEpisode]?.number || 1);
+            updateEpisodeReleaseLabels();
+            renderEpisodes();
+            updateLanguageButtons();
+
+            if (episodes.length === 0) {
+                clearTimeout(providerFallbackTimer);
+                $("#videoPlayer").src = "about:blank";
+                $("#playerEmpty").classList.add("show");
+                $("#emptyTitle").textContent = "No episodes released yet";
+                $("#emptyMessage").textContent = "The catalog has not listed a released episode for this anime yet.";
+                $("#playbackState").textContent = "No released episodes";
+                $("#sourceNote").textContent = "Check again when the first episode is available.";
+            } else if (selectedIndex >= 0 && episodes[currentEpisode].number !== previousEpisodeNumber) {
+                playEpisode(currentEpisode);
+            } else if (selectedIndex < 0 && currentNumber !== episodes[0].number) {
+                playEpisode(currentEpisode);
+            }
+        }
+
+        function setReleasedEpisodeCount(count) {
+            setReleasedEpisodeList(createEpisodeList(count));
+        }
+        function getAniListReleasedEpisodeCount() {
+            const totalEpisodes = Math.max(0, Math.floor(Number(anime.episodes) || 0));
+            const status = String(anime.status || "UNKNOWN").toUpperCase();
+            const nextEpisode = Math.max(0, Math.floor(Number(anime.nextAiringEpisode) || 0));
+
+            if (status === "NOT_YET_RELEASED") return 0;
+            if (nextEpisode > 0) {
+                const airedEpisodes = Math.max(0, nextEpisode - 1);
+                return totalEpisodes > 0 ? Math.min(totalEpisodes, airedEpisodes) : airedEpisodes;
+            }
+            if (status === "FINISHED" && totalEpisodes > 0) return totalEpisodes;
+            return null;
+        }
+
+        async function applyAniListEpisodeFallback() {
+            if (episodeReleaseState === "available") return true;
+            if (episodeReleaseState !== "checking") return false;
+
+            const status = String(anime.status || "UNKNOWN").toUpperCase();
+            const needsAniListDetails = status === "UNKNOWN" ||
+                (status === "FINISHED" && !Number(anime.episodes)) ||
+                (status === "RELEASING" && !Number(anime.nextAiringEpisode));
+            if (needsAniListDetails) {
+                try {
+                    let metadata = null;
+                    if (anime.idSource === "anilist" && /^\d+$/.test(String(anime.id)) && typeof getAnimeDetailById === "function") {
+                        metadata = await getAnimeDetailById(anime.id);
+                    } else if (/^\d+$/.test(String(anime.malId)) && typeof getAnimeDetailByMalId === "function") {
+                        metadata = await getAnimeDetailByMalId(anime.malId);
+                    }
+                    if (metadata) {
+                        anime.episodes = Number(metadata.episodes) || Number(anime.episodes) || 0;
+                        anime.status = metadata.status || anime.status;
+                        anime.nextAiringEpisode = Number(metadata.nextAirEpisode) || Number(anime.nextAiringEpisode) || 0;
+                    }
+                } catch (error) {
+                    console.warn("AniList release-count fallback is unavailable:", error.message);
+                }
+            }
+
+            const releasedCount = getAniListReleasedEpisodeCount();
+            if (releasedCount === null) return false;
+            setReleasedEpisodeCount(releasedCount);
+            return true;
+        }
+
+
+        function setEpisodeReleaseUnavailable() {
+            if (episodeReleaseState === "checking") {
+                episodeReleaseState = "unavailable";
+                updateEpisodeReleaseLabels();
+                renderEpisodes();
+            }
+        }
+
+        function setAnimeDetails() {
+            document.title = "Watch " + anime.title + " | HentaiCosmic";
+            $("#animeTitle").textContent = anime.title;
+            $("#detailsTitle").textContent = anime.title;
+            $("#breadcrumbTitle").textContent = anime.title;
+            $("#animeDescription").textContent = anime.description.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+            $("#animeScore").textContent = anime.score;
+            $("#animePoster").src = anime.poster;
+            $("#animePoster").alt = anime.title + " poster";
+            $("#animePoster").hidden = !anime.poster;
+            $("#metaChips").innerHTML = "";
+            const extraChips = anime.hanimuInfo ? [
+                anime.hanimuInfo.officialHeight || anime.hanimuInfo.height ? `${anime.hanimuInfo.officialHeight || anime.hanimuInfo.height}p` : "",
+                anime.hanimuInfo.censored ? "Censored" : "Uncensored",
+                anime.hanimuInfo.hardsub ? `${anime.hanimuInfo.hardsub} Sub` : ""
+            ] : [];
+            [anime.format, anime.year, "Checking released episodes…", "Japanese", ...extraChips].forEach((label, index) => {
+                if (!label) return;
+                const chip = document.createElement("span");
+                chip.className = "meta-chip" + (index === 0 ? " status" : "");
+                chip.textContent = label;
+                if (index === 2) chip.dataset.releaseCount = "true";
+                $("#metaChips").appendChild(chip);
+            });
+            updateEpisodeReleaseLabels();
+            $("#genreList").innerHTML = "";
+            anime.genres.slice(0, 5).forEach((genre) => {
+                const chip = document.createElement("span");
+                chip.className = "genre-chip";
+                chip.textContent = genre;
+                $("#genreList").appendChild(chip);
+            });
+        }
+
+        function getCompactWatchPath(episodeNumber) {
+            const id = encodeURIComponent(String(anime.id || ""));
+            const requestedSource = String(anime.idSource || "anilist").toLowerCase();
+            const source = ["mal", "anikoto", "hanimu"].includes(requestedSource) ? requestedSource : "anilist";
+            const sourcePath = source === "anilist" ? "" : "/" + encodeURIComponent(source);
+            const episode = Math.max(1, Math.floor(Number(episodeNumber) || 1));
+            return "/watch" + sourcePath + "/" + id + "/" + episode;
+        }
+
+        function applyAniListAnimeDetails(details) {
+            if (!details) return false;
+            const title = details.title?.english || details.title?.romaji || details.title?.userPreferred || details.title?.native;
+            if (title) anime.title = title;
+            anime.poster = details.coverImage?.extraLarge || details.coverImage?.large || details.coverImage?.medium || anime.poster;
+            anime.description = details.description || anime.description;
+            anime.score = details.averageScore ? (details.averageScore / 10).toFixed(1) : anime.score;
+            anime.year = String(details.seasonYear || details.startDate?.year || anime.year || "N/A");
+            anime.format = details.format || anime.format;
+            anime.episodes = Number(details.episodes) || 0;
+            anime.status = details.status || "UNKNOWN";
+            anime.nextAiringEpisode = Number(details.nextAirEpisode) || 0;
+            anime.malId = details.idMal || anime.malId;
+            anime.genres = Array.isArray(details.genres) ? details.genres : anime.genres;
+            return true;
+        }
+
+        function applyAnikotoAnimeDetails(row) {
+            if (!row) return false;
+            const rowTitle = typeof row.title === "string"
+                ? row.title
+                : row.title?.english || row.title?.romaji || row.title?.userPreferred || row.title?.native || row.name;
+            if (rowTitle) anime.title = rowTitle;
+            const poster = row.poster || row.coverImage?.extraLarge || row.coverImage?.large || row.coverImage?.medium;
+            anime.poster = typeof poster === "string" ? poster : poster?.url || poster?.original || poster?.large || anime.poster;
+            anime.description = row.description || anime.description;
+            const score = Number(row.score) || 0;
+            anime.score = score > 0 ? (score <= 10 ? score : score / 10).toFixed(1) : anime.score;
+            anime.year = String(row.year || row.seasonYear || anime.year || "N/A");
+            anime.format = row.type || row.format || anime.format;
+            anime.episodes = Number(row.episodes) || anime.episodes;
+            anime.malId = row.mal_id || row.malId || anime.malId;
+            anime.genres = Array.isArray(row.genres) ? row.genres :
+                (Array.isArray(row.terms_by_type?.genre) ? row.terms_by_type.genre : anime.genres);
+            return true;
+        }
+
+        async function loadCompactWatchMetadata() {
+            if (!compactWatchRoute || compactWatchRoute.source === "anikoto") return;
+            if (compactWatchRoute.source === "hanimu") {
+                try {
+                    let details = await getHanimuAnimeDetail(compactWatchRoute.id);
+                    if (!details && anime.title) details = await findHanimuAnimeForMedia({ title: { english: anime.title, userPreferred: anime.title } });
+                    if (!details) return;
+                    anime.title = details.title?.english || details.title?.userPreferred || anime.title;
+                    anime.poster = details.coverImage?.large || details.coverImage?.medium || anime.poster;
+                    anime.description = details.description || anime.description;
+                    anime.format = details.format || anime.format;
+                    anime.year = String(details.seasonYear || anime.year || "N/A");
+                    anime.episodes = Number(details.episodes) || anime.episodes || 1;
+                    anime.status = details.status || anime.status;
+                    anime.genres = Array.isArray(details.genres) ? details.genres : anime.genres;
+                    anime.hanimuSlug = details.hanimuSlug || details.id;
+                    anime.hanimuStream = details.hanimuStream || details.hanimuSlug || details.id;
+                    anime.hanimuInfo = details.hanimuInfo || null;
+                    episodes = details.raw?.streamingEpisodes?.map((episode, index) => ({
+                        number: Number(episode.number) || index + 1,
+                        title: episode.title || "Episode " + (index + 1),
+                        slug: episode.slug,
+                        stream: episode.stream || episode.slug
+                    })) || createEpisodeList(anime.episodes);
+                    const wantedEpisode = Number(params.get("episode")) || compactWatchRoute.episode || 1;
+                    const episodeIndex = episodes.findIndex((episode) => episode.number === wantedEpisode);
+                    currentEpisode = episodeIndex >= 0 ? episodeIndex : 0;
+                } catch (error) {
+                    console.warn("Hanimu title details could not be loaded:", error.message);
+                }
+                return;
+            }
+            try {
+                const details = compactWatchRoute.source === "mal"
+                    ? await getAnimeDetailByMalId(compactWatchRoute.id)
+                    : await getAnimeDetailById(compactWatchRoute.id);
+                if (applyAniListAnimeDetails(details)) {
+                    const releasedCount = getAniListReleasedEpisodeCount();
+                    if (releasedCount !== null) setReleasedEpisodeCount(releasedCount);
+                }
+            } catch (error) {
+                console.warn("Anime details could not be loaded from the compact watch link:", error.message);
+            }
+        }
+
+        async function ensureHanimuWatchSource() {
+            try {
+                let match = idSource === "hanimu" ? await getHanimuAnimeDetail(anime.id) : null;
+                if (!match && anime.title) match = await findHanimuAnimeForMedia({ title: { english: anime.title, romaji: anime.title, native: anime.title, userPreferred: anime.title } });
+                if (!match) throw new Error("This title is not listed on Hanimu.");
+                anime.id = match.id;
+                anime.hanimuSlug = match.hanimuSlug || match.id;
+                anime.hanimuStream = match.hanimuStream || match.hanimuSlug || match.id;
+                anime.idSource = "hanimu";
+                anime.title = match.title?.english || anime.title;
+                anime.poster = match.coverImage?.large || anime.poster;
+                anime.episodes = match.episodes || anime.episodes;
+                anime.format = match.format || anime.format;
+                anime.year = String(match.seasonYear || anime.year || "N/A");
+                anime.genres = match.genres || anime.genres;
+                idSource = "hanimu";
+                const episode = Number(params.get("episode")) || compactWatchRoute?.episode || 1;
+                compactWatchRoute = { source: "hanimu", id: match.id, episode };
+                const next = new URL(window.location.href);
+                next.pathname = getCompactWatchPath(episode);
+                next.searchParams.set("id", match.id);
+                next.searchParams.set("idSource", "hanimu");
+                next.searchParams.set("episode", String(episode));
+                window.history.replaceState(null, "", next.toString());
+                return true;
+            } catch (error) {
+                anime.title = "Unavailable on Hanimu";
+                anime.description = "This title is not listed in the selected video source.";
+                setAnimeDetails();
+                showNoProviderFound(error.message || "This title is not listed on Hanimu.");
+                return false;
+            }
+        }
+
+        function getEpisodeRangeStart(episodeNumber) {
+            return Math.floor((Number(episodeNumber) - 1) / episodeRangeSize) * episodeRangeSize + 1;
+        }
+
+        function updateEpisodeRangeOptions() {
+            const rangeSelect = $("#episodeRange");
+            const rangeStarts = [...new Set(episodes.map((episode) => getEpisodeRangeStart(episode.number)))]
+                .sort((a, b) => a - b);
+
+            if (!rangeStarts.includes(episodeRangeStart)) {
+                episodeRangeStart = getEpisodeRangeStart(episodes[currentEpisode]?.number || episodes[0]?.number || 1);
+            }
+
+            rangeSelect.replaceChildren(...rangeStarts.map((start) => {
+                const option = document.createElement("option");
+                const end = start + episodeRangeSize - 1;
+                option.value = String(start);
+                option.textContent = String(start).padStart(3, "0") + "-" + String(end).padStart(3, "0");
+                return option;
+            }));
+            rangeSelect.value = String(episodeRangeStart);
+        }
+
+        function renderEpisodes() {
+            const grid = $("#episodeGrid");
+            const toolbar = $("#episodeToolbar");
+            grid.innerHTML = "";
+            grid.setAttribute("aria-busy", String(episodeReleaseState === "checking"));
+            if (episodeReleaseState !== "available" || episodes.length === 0) {
+                toolbar.hidden = true;
+                const message = document.createElement("p");
+                message.className = "episode-empty";
+                message.textContent = episodeReleaseState === "checking"
+                    ? "Checking which episodes have been released…"
+                    : episodeReleaseState === "unavailable"
+                        ? "Released episode information is unavailable right now."
+                        : "No episodes have been released yet.";
+                grid.appendChild(message);
+                $("#previousBtn").disabled = true;
+                $("#nextBtn").disabled = true;
+                return;
+            }
+            toolbar.hidden = false;
+            updateEpisodeRangeOptions();
+            const rangeEnd = episodeRangeStart + episodeRangeSize - 1;
+            episodes.forEach((episode, index) => {
+                if (episode.number < episodeRangeStart || episode.number > rangeEnd) return;
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "episode-card" + (index === currentEpisode ? " active" : "");
+                button.dataset.episodeNumber = String(episode.number);
+                button.setAttribute("aria-pressed", String(index === currentEpisode));
+                const episodeNumber = String(episode.number).padStart(2, "0");
+                button.setAttribute("aria-label", "Episode " + episodeNumber + (episode.title ? ": " + episode.title : ""));
+                button.innerHTML = '<span class="episode-number">' + episodeNumber + '</span>';
+                button.addEventListener("click", () => playEpisode(index));
+                grid.appendChild(button);
+            });
+            $("#previousBtn").disabled = currentEpisode === 0;
+            $("#nextBtn").disabled = currentEpisode === episodes.length - 1;
+        }
+
+        function updateLanguageButtons() {
+            const statuses = [getTrackStatus("sub"), getTrackStatus("dub")];
+            const anyAvailable = statuses.includes("available");
+            const anyChecking = statuses.includes("checking");
+            const status = $("#trackStatus");
+            if (status) {
+                status.hidden = anyAvailable && !anyChecking && !trackLookupPending && trackStatusText !== "Track data unavailable";
+                status.textContent = trackStatusText;
+            }
+            const episodeNumber = episodes[currentEpisode]?.number;
+            const sourceEpisodeLabel = $("#sourceEpisodeLabel");
+            if (sourceEpisodeLabel) {
+                sourceEpisodeLabel.textContent = episodeNumber ? "Episode " + episodeNumber : "No episode selected";
+            }
+            document.querySelectorAll("[data-source-language-button]").forEach((button) => {
+                const active = button.dataset.sourceLanguageButton === currentLanguage;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            renderPlaybackSourceOptions();
+        }
+
+        function getTrackKey(language = currentLanguage, episodeIndex = currentEpisode) {
+            return String(anime.id) + ":" + (episodes[episodeIndex]?.number || "none") + ":" + language;
+        }
+
+        function getTrackStatus(language = currentLanguage, episodeIndex = currentEpisode) {
+            if (idSource === "hanimu" && language === "sub") return "available";
+            const episodeNumber = episodes[episodeIndex]?.number;
+            const reanimeCandidates = reanimeCandidateCache.get(episodeNumber) || [];
+            if (reanimeCandidates.some((candidate) => candidate.language === language)) return "available";
+            if (getZokoCandidates(episodeNumber, language).length > 0) return "available";
+            if (getVidNestCandidates(episodeNumber, language).length > 0) return "available";
+            return trackAvailability.get(getTrackKey(language, episodeIndex)) || "unknown";
+        }
+
+        function setTrackStatus(language, status, episodeIndex = currentEpisode) {
+            trackAvailability.set(getTrackKey(language, episodeIndex), status);
+            if (status === "checking") trackStatusText = "Checking tracks…";
+            if (status === "unavailable" && getTrackStatus(language === "sub" ? "dub" : "sub", episodeIndex) === "unavailable") {
+                trackStatusText = "No tracks available";
+            }
+            updateLanguageButtons();
+        }
+
+        function readStoredJson(key, ttl) {
+            try {
+                const stored = JSON.parse(localStorage.getItem(key) || "null");
+                return stored && Date.now() - stored.savedAt < ttl ? stored.value : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function readStoredJsonAllowStale(key, maxAge) {
+            try {
+                const stored = JSON.parse(localStorage.getItem(key) || "null");
+                return stored && Date.now() - stored.savedAt <= maxAge ? stored.value : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function storeJson(key, value, savedAt = Date.now()) {
+            try { localStorage.setItem(key, JSON.stringify({ savedAt, value })); } catch { /* Storage is optional. */ }
+        }
+
+        function wait(milliseconds) {
+            return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+        }
+
+        async function requestAnikotoJson(url) {
+            let transientRetries = 0;
+            while (true) {
+                const controller = new AbortController();
+                const timeout = window.setTimeout(() => controller.abort(), 9000);
+                try {
+                    const response = await fetch(url, {
+                        headers: { Accept: "application/json" },
+                        signal: controller.signal
+                    });
+                    if (response.status === 429) throw new Error("Anikoto request limit reached; try again shortly");
+                    if (response.status >= 500 && transientRetries < 1) {
+                        transientRetries += 1;
+                        await wait(1200);
+                        continue;
+                    }
+                    if (!response.ok) throw new Error("Anikoto returned " + response.status);
+                    const payload = await response.json();
+                    if (payload.ok === false) throw new Error("Anikoto did not return anime data");
+                    const age = Number(response.headers.get("X-Anime-Cosmic-Cache-Age")) || 0;
+                    Object.defineProperty(payload, "__voidAnimeSavedAt", { value: Date.now() - age * 1000, configurable: true });
+                    return payload;
+                } catch (error) {
+                    if ((error.name === "AbortError" || error instanceof TypeError) && transientRetries < 1) {
+                        transientRetries += 1;
+                        await wait(1200);
+                        continue;
+                    }
+                    throw error;
+                } finally {
+                    clearTimeout(timeout);
+                }
+            }
+        }
+
+        function findMatchingCatalogRow(rows) {
+            const malId = String(anime.malId || "");
+            const normalizeTitle = (value) => String(value || "").normalize("NFKD").toLowerCase()
+                .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
+            const collectTitles = (value) => {
+                if (Array.isArray(value)) return value.flatMap(collectTitles);
+                if (value && typeof value === "object") return Object.values(value).flatMap(collectTitles);
+                return String(value || "").split(/[;,]/);
+            };
+            const animeTitle = normalizeTitle(anime.title);
+            return rows.find((row) => {
+                const rowMalId = String(row.mal_id || row.malId || "");
+                const titles = [row.title, row.alternative, row.titles]
+                    .flatMap(collectTitles)
+                    .map(normalizeTitle)
+                    .filter(Boolean);
+                return (malId && rowMalId === malId) ||
+                    (animeTitle && titles.includes(animeTitle));
+            });
+        }
+
+        function getCachedCatalogPageKey(page) {
+            return "voidanime:anikoto-page:" + page + ":" + anikotoCacheVersion;
+        }
+
+        async function getAnikotoSeries(id) {
+            const seriesId = String(id || "");
+            if (!/^\d+$/.test(seriesId)) throw new Error("Anikoto series ID is missing");
+            const cacheKey = "voidanime:anikoto-series:" + seriesId + ":" + anikotoCacheVersion;
+            const cached = readStoredJson(cacheKey, anikotoSeriesCacheTtl);
+            if (cached) return cached;
+            const stale = readStoredJsonAllowStale(cacheKey, 30 * 24 * 60 * 60 * 1000);
+            if (anikotoSeriesRequests.has(seriesId)) return anikotoSeriesRequests.get(seriesId);
+
+            const request = requestAnikotoJson(anikotoApi + "/series/" + encodeURIComponent(seriesId))
+                .then((series) => {
+                    storeJson(cacheKey, series, series.__voidAnimeSavedAt || Date.now());
+                    return series;
+                })
+                .catch((error) => {
+                    if (stale) {
+                        console.warn("Anikoto is unreachable; using saved episode data:", error.message);
+                        return stale;
+                    }
+                    throw error;
+                })
+                .finally(() => anikotoSeriesRequests.delete(seriesId));
+            anikotoSeriesRequests.set(seriesId, request);
+            return request;
+        }
+
+        function getSeriesAnime(payload) {
+            return payload?.anime || payload?.data?.anime || null;
+        }
+
+        async function getCatalogPage(page) {
+            const cacheKey = getCachedCatalogPageKey(page);
+            const cached = readStoredJson(cacheKey, anikotoCacheTtl);
+            if (cached) return cached;
+            if (anikotoCatalogRequests.has(page)) return anikotoCatalogRequests.get(page);
+            const stale = readStoredJsonAllowStale(cacheKey, 30 * 24 * 60 * 60 * 1000);
+            const request = (async () => {
+                try {
+                    const payload = await requestAnikotoJson(anikotoApi + "/recent-anime?page=" + page + "&per_page=100");
+                    const compact = {
+                        data: (Array.isArray(payload.data) ? payload.data : []).map((row) => ({
+                            id: row.id,
+                            mal_id: row.mal_id,
+                            malId: row.malId,
+                            title: row.title,
+                            alternative: row.alternative,
+                            titles: row.titles,
+                            native: row.native,
+                            is_sub: row.is_sub,
+                            is_dub: row.is_dub,
+                            poster: row.poster,
+                            score: row.score,
+                            format: row.type || row.terms_by_type?.type?.[0],
+                            year: row.year,
+                            episodes: row.episodes,
+                            description: row.description,
+                            terms_by_type: row.terms_by_type
+                        })),
+                        pagination: payload.pagination || {}
+                    };
+                    storeJson(cacheKey, compact, payload.__voidAnimeSavedAt || Date.now());
+                    return compact;
+                } catch (error) {
+                    if (stale) {
+                        console.warn("Anikoto is unreachable; using saved catalog data:", error.message);
+                        return stale;
+                    }
+                    throw error;
+                }
+            })();
+            anikotoCatalogRequests.set(page, request);
+            try {
+                return await request;
+            } finally {
+                if (anikotoCatalogRequests.get(page) === request) anikotoCatalogRequests.delete(page);
+            }
+        }
+
+        function getSearchTitle(row) {
+            return row.title?.english || row.title?.romaji || row.title?.native || "Anime";
+        }
+
+        function buildWatchUrl(row) {
+            const next = new URL(window.location.href);
+            next.search = "";
+            next.searchParams.set("id", row.id);
+            const requestedSource = String(row.idSource || "anilist").toLowerCase();
+            const source = requestedSource === "hentaidb" ? "hanimu" : requestedSource;
+            if (window.location.protocol !== "file:") {
+                const sourcePath = source === "anilist" ? "" : "/" + encodeURIComponent(source);
+                next.pathname = "/watch" + sourcePath + "/" + encodeURIComponent(String(row.id)) + "/1";
+            }
+            next.searchParams.set("idSource", source);
+            if (row.idMal || row.malId) next.searchParams.set("mal", row.idMal || row.malId);
+            next.searchParams.set("title", getSearchTitle(row));
+            const poster = row.coverImage?.large || row.coverImage?.medium || "";
+            if (poster) next.searchParams.set("poster", poster);
+            if (row.averageScore) next.searchParams.set("score", (row.averageScore / 10).toFixed(1));
+            if (row.seasonYear) next.searchParams.set("year", row.seasonYear);
+            if (row.format) next.searchParams.set("format", row.format);
+            if (row.episodes) next.searchParams.set("episodes", row.episodes);
+            if (row.description) next.searchParams.set("description", row.description);
+            const genres = Array.isArray(row.genres) ? row.genres : [];
+            if (genres.length) next.searchParams.set("genres", genres.join(","));
+            if (source === "hanimu") next.searchParams.set("episode", "1");
+            return next;
+        }
+
+        let siteSearchTimer = null;
+        let siteSearchSequence = 0;
+        let siteSearchSelectedIndex = -1;
+
+        function setSearchExpanded(expanded) {
+            $("#siteSearch").setAttribute("aria-expanded", String(expanded));
+            $("#siteSearchResults").hidden = !expanded;
+            if (!expanded) siteSearchSelectedIndex = -1;
+        }
+
+        function renderSiteSearchResults(rows, statusText = "", query = "") {
+            const panel = $("#siteSearchResults");
+            panel.replaceChildren();
+            siteSearchSelectedIndex = -1;
+            rows.forEach((row, index) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "site-search-option";
+                option.id = "siteSearchOption" + index;
+                option.setAttribute("role", "option");
+                option.setAttribute("aria-selected", "false");
+                const poster = document.createElement("span");
+                poster.className = "site-search-poster";
+                const imageUrl = row.coverImage?.medium || row.coverImage?.large || "";
+                if (imageUrl) {
+                    const image = document.createElement("img");
+                    image.src = imageUrl;
+                    image.alt = "";
+                    image.loading = "lazy";
+                    poster.appendChild(image);
+                }
+                const copy = document.createElement("span");
+                copy.className = "site-search-copy";
+                const title = document.createElement("span");
+                title.className = "site-search-title";
+                title.textContent = getSearchTitle(row);
+                const meta = document.createElement("span");
+                meta.className = "site-search-meta";
+                const statusLabels = { FINISHED: "Finished", RELEASING: "Airing", NOT_YET_RELEASED: "Upcoming", CANCELLED: "Cancelled", HIATUS: "Hiatus" };
+                meta.textContent = [row.format || "Anime", row.seasonYear, row.episodes ? `${row.episodes} ep` : "", row.averageScore ? "★ " + (row.averageScore / 10).toFixed(1) : "", statusLabels[row.status] || ""]
+                    .filter(Boolean).join(" · ");
+                copy.append(title, meta);
+                option.append(poster, copy);
+                option.addEventListener("click", () => {
+                    const details = new URL("../home/anime.html", window.location.href);
+                    details.searchParams.set("id", row.id);
+                    details.searchParams.set("source", "anilist");
+                    if (row.idMal || row.malId) details.searchParams.set("mal", row.idMal || row.malId);
+                    details.searchParams.set("title", getSearchTitle(row));
+                    window.location.href = details.toString();
+                });
+                panel.appendChild(option);
+            });
+            if (statusText) {
+                const status = document.createElement("div");
+                status.className = "site-search-status";
+                status.textContent = statusText;
+                panel.appendChild(status);
+            }
+            if (query && !statusText.startsWith("Searching")) {
+                const more = document.createElement("button");
+                more.type = "button";
+                more.className = "site-search-see-all";
+                more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 3a7.8 7.8 0 1 0 4.85 13.9l4.23 4.22 1.42-1.41-4.23-4.23A7.8 7.8 0 0 0 10.8 3Zm0 2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6Z"/></svg>';
+                const label = document.createElement("span");
+                label.textContent = `See all results for "${query}"`;
+                more.appendChild(label);
+                more.addEventListener("click", () => {
+                    const destination = new URL("/home/search.html", window.location.origin);
+                    destination.searchParams.set("mode", "anime");
+                    destination.searchParams.set("search", query);
+                    window.location.href = destination.toString();
+                });
+                panel.appendChild(more);
+            }
+            setSearchExpanded(true);
+        }
+
+        async function searchAniListCatalog(query, sequence) {
+            const result = await searchAnime(query, 1);
+            if (sequence !== siteSearchSequence) return;
+            const rows = (result?.media || []).slice(0, 6);
+            const status = result?.isStale
+                ? (rows.length ? "Showing saved AniList results while the API reconnects." : "AniList is unavailable and there are no saved matches.")
+                : (rows.length ? "" : "No matches found on AniList. Try another title.");
+            renderSiteSearchResults(rows, status, query);
+        }
+
+        function selectSiteSearchOption(index) {
+            const options = [...$("#siteSearchResults").querySelectorAll(".site-search-option")];
+            if (!options.length) return false;
+            siteSearchSelectedIndex = (index + options.length) % options.length;
+            options.forEach((option, optionIndex) => {
+                const selected = optionIndex === siteSearchSelectedIndex;
+                option.setAttribute("aria-selected", String(selected));
+                if (selected) option.scrollIntoView({ block: "nearest" });
+            });
+            $("#siteSearch").setAttribute("aria-activedescendant", options[siteSearchSelectedIndex].id);
+            return true;
+        }
+
+        async function findAnikotoAnime() {
+            if (idSource === "anikoto" && /^\d+$/.test(String(anime.id))) {
+                const series = await getAnikotoSeries(anime.id);
+                const row = getSeriesAnime(series);
+                return row ? {
+                    ...row,
+                    id: row.id || Number(anime.id),
+                    mal_id: row.mal_id || row.malId || anime.malId || null,
+                    malId: row.malId || row.mal_id || anime.malId || null
+                } : null;
+            }
+
+            const matchCacheKey = "voidanime:anikoto-match:" + anime.id + ":" + anime.malId + ":" + anikotoCacheVersion;
+            const cachedMatch = readStoredJson(matchCacheKey, anikotoCacheTtl);
+            if (cachedMatch) return cachedMatch;
+
+            const firstPage = await getCatalogPage(1);
+            const firstMatch = findMatchingCatalogRow(firstPage.data || []);
+            if (firstMatch) {
+                storeJson(matchCacheKey, firstMatch);
+                return firstMatch;
+            }
+
+            const totalPages = Number(firstPage.pagination?.total_pages) || 1;
+            for (let page = 2; page <= Math.min(totalPages, 10); page += 1) {
+                const payload = await getCatalogPage(page);
+                const match = findMatchingCatalogRow(payload.data || []);
+                if (match) {
+                    storeJson(matchCacheKey, match);
+                    return match;
+                }
+            }
+            return null;
+        }
+
+        function getSeriesEpisodes(payload) {
+            const candidates = [
+                payload?.episodes,
+                payload?.data?.episodes,
+                payload?.anime?.episodes,
+                payload?.data?.anime?.episodes,
+                Array.isArray(payload?.data) ? payload.data : null
+            ];
+            return candidates.find(Array.isArray) || [];
+        }
+
+        function getEpisodeNumberFromCatalog(item, index) {
+            for (const key of ["episode_number", "episode", "number", "ep_num", "episode_no"]) {
+                const number = Number(item[key]);
+                if (Number.isFinite(number) && number > 0) return number;
+            }
+            const label = String(item.title || item.name || "");
+            const match = label.match(/(?:episode|ep)\s*#?\s*(\d+(?:\.\d+)?)/i);
+            return match ? Number(match[1]) : index + 1;
+        }
+
+        function hasPlayableEmbed(value) {
+            if (value === true) return true;
+            if (value === false || value === null || value === undefined) return false;
+            if (typeof value === "string") return value.trim().length > 0;
+            if (Array.isArray(value)) return value.some(hasPlayableEmbed);
+            if (value && typeof value === "object") return Object.values(value).some(hasPlayableEmbed);
+            return false;
+        }
+
+        function getAnikotoEmbedUrl(value) {
+            if (typeof value === "string") {
+                const rawUrl = value.trim();
+                if (!rawUrl) return "";
+                try {
+                    const url = new URL(rawUrl, window.location.href);
+                    if (url.protocol !== "https:") return "";
+                    if (anikotoEmbedHosts.size) {
+                        const hostname = url.hostname.toLowerCase();
+                        const allowed = [...anikotoEmbedHosts].some((host) => hostname === host || hostname.endsWith("." + host));
+                        if (!allowed) return "";
+                    }
+                    return url.href;
+                } catch {
+                    return "";
+                }
+            }
+            if (Array.isArray(value)) return value.map(getAnikotoEmbedUrl).find(Boolean) || "";
+            if (value && typeof value === "object") {
+                for (const key of ["url", "src", "href", "embed", "link"]) {
+                    const url = getAnikotoEmbedUrl(value[key]);
+                    if (url) return url;
+                }
+            }
+            return "";
+        }
+
+        function getCatalogReleasedEpisodeCount(row) {
+            const counts = [row?.is_sub, row?.is_dub]
+                .filter((value) => value !== null && value !== undefined && value !== "")
+                .filter((value) => typeof value !== "boolean")
+                .map(Number)
+                .filter((value) => Number.isFinite(value) && value >= 0);
+            return counts.length ? Math.min(10000, Math.max(...counts)) : null;
+        }
+
+        function getReleasedSeriesEpisodes(payload) {
+            return getSeriesEpisodes(payload)
+                .map((item, index) => {
+                    const number = getEpisodeNumberFromCatalog(item, index);
+                    const embedUrl = item?.embed_url || item?.embedUrl || null;
+                    const embedId = item?.episode_embed_id || item?.episodeEmbedId || item?.embed_id || "";
+                    return {
+                        number,
+                        title: item?.title || item?.name || "Episode " + number,
+                        hasStream: hasPlayableEmbed(embedUrl) || Boolean(embedId)
+                    };
+                })
+                .filter((episode) => episode.hasStream && Number.isFinite(episode.number) && episode.number > 0);
+        }
+
+        function getCountAvailability(row, language, episodeNumber) {
+            const value = row[language === "sub" ? "is_sub" : "is_dub"];
+            if (value === undefined || value === null || value === "") return null;
+            if (typeof value === "boolean") return value;
+            if (typeof value === "string") {
+                const normalized = value.trim().toLowerCase();
+                if (["true", "yes", "available"].includes(normalized)) return true;
+                if (["false", "no", "unavailable"].includes(normalized)) return false;
+            }
+            const count = Number(value);
+            return Number.isFinite(count) ? count >= episodeNumber : Boolean(value);
+        }
+
+        function applyCatalogTrackData(row, payload) {
+            const domainList = payload?.anikoto_domains || payload?.data?.anikoto_domains;
+            if (Array.isArray(domainList)) {
+                anikotoEmbedHosts = new Set(domainList
+                    .map((value) => String(value || "").toLowerCase().replace(/^\*?\./, "").trim())
+                    .filter(Boolean));
+            }
+            const catalogEpisodes = getSeriesEpisodes(payload);
+            const byNumber = new Map(catalogEpisodes.map((item, index) => [getEpisodeNumberFromCatalog(item, index), item]));
+            episodes.forEach((episode, index) => {
+                const item = byNumber.get(episode.number);
+                const embedUrl = item?.embed_url || item?.embedUrl || null;
+                const trackData = {};
+                const trackEmbeds = {};
+                ["sub", "dub"].forEach((language) => {
+                    const trackEmbed = embedUrl && Object.prototype.hasOwnProperty.call(embedUrl, language)
+                        ? embedUrl[language]
+                        : null;
+                    const fromEpisode = trackEmbed !== null
+                        ? hasPlayableEmbed(trackEmbed)
+                        : null;
+                    const embedLink = getAnikotoEmbedUrl(trackEmbed);
+                    if (embedLink) trackEmbeds[language] = embedLink;
+                    const fromCount = getCountAvailability(row, language, episode.number);
+                    const hasEvidence = fromEpisode !== null || fromCount !== null;
+                    const available = fromEpisode === true || fromCount === true;
+                    if (hasEvidence) {
+                        trackAvailability.set(getTrackKey(language, index), available ? "available" : "unavailable");
+                        trackData[language] = available;
+                    }
+                });
+                const embedId = item?.episode_embed_id || item?.episodeEmbedId || item?.embed_id || "";
+                if (embedId || Object.keys(trackEmbeds).length || Object.keys(trackData).length) {
+                    episodeEmbedIds.set(episode.number, { id: String(embedId || ""), tracks: trackData, embeds: trackEmbeds });
+                }
+            });
+            updateLanguageButtons();
+        }
+
+        function applyCatalogCountTrackData(row) {
+            episodes.forEach((episode, index) => {
+                ["sub", "dub"].forEach((language) => {
+                    const available = getCountAvailability(row, language, episode.number);
+                    if (available !== null) {
+                        trackAvailability.set(getTrackKey(language, index), available ? "available" : "unavailable");
+                    }
+                });
+            });
+            updateLanguageButtons();
+        }
+
+        async function loadAnikotoTrackAvailability() {
+            const row = await findAnikotoAnime();
+            if (!row) return false;
+            if (compactWatchRoute?.source === "anikoto") {
+                applyAnikotoAnimeDetails(row);
+                setAnimeDetails();
+            }
+
+            const releasedCount = getCatalogReleasedEpisodeCount(row);
+            if (releasedCount !== null) setReleasedEpisodeCount(releasedCount);
+
+            // The list response already includes per-language episode counts. Apply
+            // those immediately so an unavailable series-details request cannot hide
+            // tracks that the catalog has already confirmed.
+            applyCatalogCountTrackData(row);
+
+            const series = await getAnikotoSeries(row.id);
+            if (releasedCount === null) {
+                const releasedEpisodes = getReleasedSeriesEpisodes(series);
+                if (releasedEpisodes.length > 0) {
+                    setReleasedEpisodeList(releasedEpisodes);
+                } else {
+                    setEpisodeReleaseUnavailable();
+                }
+            }
+            applyCatalogTrackData(row, series);
+            return true;
+        }
+
+        function selectAvailableLanguage(episodeIndex) {
+            const sub = getTrackStatus("sub", episodeIndex);
+            const dub = getTrackStatus("dub", episodeIndex);
+            if (sub === "available" && dub === "available") return currentLanguage;
+            if (sub === "available") return "sub";
+            if (dub === "available") return "dub";
+            return currentLanguage;
+        }
+
+        async function initializePlayback() {
+            if (idSource === "hanimu") {
+                trackLookupPending = false;
+                trackStatusText = "Subtitles available";
+                updateLanguageButtons();
+                playEpisode(Math.min(currentEpisode, Math.max(0, episodes.length - 1)));
+                return;
+            }
+            trackLookupPending = true;
+            trackStatusText = "Checking tracks…";
+            updateLanguageButtons();
+            playEpisode(Math.min(currentEpisode, Math.max(0, episodes.length - 1)));
+            try {
+                const metadataLoaded = await loadAnikotoTrackAvailability();
+                trackLookupPending = false;
+                if (metadataLoaded) {
+                    if (episodes.length === 0) {
+                        trackStatusText = "No released episodes";
+                        updateLanguageButtons();
+                        return;
+                    }
+                    const selectedEpisode = currentEpisode;
+                    const preferredLanguage = selectAvailableLanguage(selectedEpisode);
+                    const languageChanged = currentLanguage !== preferredLanguage;
+                    currentLanguage = preferredLanguage;
+                    trackStatusText = "";
+                    updateLanguageButtons();
+                    const episodeNumber = episodes[selectedEpisode].number;
+                    const currentPlayerUrl = $("#videoPlayer").getAttribute("src") || "";
+                    const currentRouteStillAvailable = getPlaybackCandidates(episodeNumber, currentLanguage)
+                        .some((candidate) => candidate.url === currentPlayerUrl);
+                    if (languageChanged || (!currentRouteStillAvailable && (currentPlayerUrl === "about:blank" || $("#playerEmpty").classList.contains("show")))) {
+                        playEpisode(selectedEpisode);
+                    }
+                } else {
+                    const usedAniListFallback = await applyAniListEpisodeFallback();
+                    if (!usedAniListFallback) setEpisodeReleaseUnavailable();
+                    trackStatusText = usedAniListFallback ? "Playback sources are still being checked" : "Track data unavailable";
+                    updateLanguageButtons();
+                    loadSelectedPlaybackSource();
+                }
+            } catch (error) {
+                console.warn("Could not load MegaPlay track availability:", error);
+                trackLookupPending = false;
+                const usedAniListFallback = await applyAniListEpisodeFallback();
+                if (!usedAniListFallback) setEpisodeReleaseUnavailable();
+                trackStatusText = usedAniListFallback
+                    ? "Playback sources are still being checked"
+                    : window.location.protocol === "file:"
+                        ? "Start local server to check tracks"
+                        : "Track data unavailable";
+                updateLanguageButtons();
+                loadSelectedPlaybackSource();
+            }
+        }
+
+        async function resolveReanimeIdentity() {
+            if (reanimeIdentityPromise) return reanimeIdentityPromise;
+            reanimeIdentityPromise = (async () => {
+                const source = String(anime.idSource || "").toLowerCase();
+                let anilistId = source === "anilist" && /^\d+$/.test(String(anime.id)) ? Number(anime.id) : 0;
+                let malId = /^\d+$/.test(String(anime.malId || "")) ? Number(anime.malId) : 0;
+                if (!malId && source === "mal" && /^\d+$/.test(String(anime.id))) malId = Number(anime.id);
+                let tmdbId = Number(anime.tmdbId || anime.tmdb_id || anime.themoviedb_id) || 0;
+                let season = Number(anime.tmdbSeason || anime.tmdb_season) || 1;
+
+                if (source === "anikoto" && !anilistId && !malId && !tmdbId) {
+                    try {
+                        const match = await findAnikotoAnime();
+                        anilistId = Number(match?.anilist_id || match?.anilistId) || 0;
+                        malId = Number(match?.mal_id || match?.malId) || 0;
+                        tmdbId = Number(match?.tmdb_id || match?.themoviedb_id) || 0;
+                        season = Number(match?.tmdb_season || match?.season) || 1;
+                    } catch (error) {
+                        console.warn("Could not map this title for Re:ANIME:", error);
+                    }
+                }
+                if (!anilistId && malId && typeof getAnimeByMalId === "function") {
+                    try {
+                        const match = await getAnimeByMalId(malId);
+                        anilistId = Number(match?.id) || 0;
+                    } catch (error) {
+                        console.warn("Could not resolve an AniList ID for VidNest:", error);
+                    }
+                }
+                resolvedReanimeIdentity = { anilistId, malId, tmdbId, season };
+                renderPlaybackSourceOptions(episodes[currentEpisode]?.number);
+                return resolvedReanimeIdentity;
+            })();
+            return reanimeIdentityPromise;
+        }
+
+        function getReanimeCandidates(episodeNumber, language = currentLanguage) {
+            return (reanimeCandidateCache.get(Number(episodeNumber)) || [])
+                .filter((candidate) => candidate.language === language);
+        }
+
+        function getZokoCandidates(episodeNumber, language = currentLanguage) {
+            const safeEpisode = Number(episodeNumber);
+            if (!Number.isSafeInteger(safeEpisode) || safeEpisode < 1) return [];
+
+            const source = String(anime.idSource || "").toLowerCase();
+            const directAniListId = source === "anilist" && /^\d+$/.test(String(anime.id)) ? Number(anime.id) : 0;
+            const directMalId = /^\d+$/.test(String(anime.malId || "")) ? Number(anime.malId)
+                : source === "mal" && /^\d+$/.test(String(anime.id)) ? Number(anime.id) : 0;
+            const ids = [
+                { namespace: "mal", id: directMalId || Number(resolvedReanimeIdentity?.malId) || 0 },
+                { namespace: "anilist", id: directAniListId || Number(resolvedReanimeIdentity?.anilistId) || 0 }
+            ].filter(({ id }) => Number.isSafeInteger(id) && id > 0);
+            if (!ids.length) return [];
+
+            const tracks = language === "sub"
+                ? [{ track: "sub", label: "ZokoAnime · Sub" }, { track: "hsub", label: "ZokoAnime · H-Sub" }]
+                : language === "dub" ? [{ track: "dub", label: "ZokoAnime · Dub" }] : [];
+            return ids.flatMap(({ namespace, id }) => tracks.map(({ track, label }) => {
+                const idLabel = namespace === "mal" ? "MAL" : "AniList";
+                const optionLabel = label + " · " + idLabel;
+                const url = new URL("/stream/" + namespace + "/" + id + "/" + safeEpisode + "/" + track, "https://zokoanime.video");
+                url.searchParams.set("color", "8065ff");
+                url.searchParams.set("autoplay", playbackSettings.autoplay ? "true" : "false");
+                return {
+                    sourceId: "zokoanime",
+                    idNamespace: namespace,
+                    idType: optionLabel,
+                    serverName: optionLabel,
+                    language,
+                    track,
+                    url: url.toString()
+                };
+            }));
+        }
+
+        function getVidNestCandidates(episodeNumber, language = currentLanguage) {
+            const safeEpisode = Number(episodeNumber);
+            if (!Number.isSafeInteger(safeEpisode) || safeEpisode < 1 || !["sub", "dub"].includes(language)) return [];
+
+            const source = String(anime.idSource || "").toLowerCase();
+            const directAniListId = source === "anilist" && /^\d+$/.test(String(anime.id)) ? Number(anime.id) : 0;
+            const anilistId = directAniListId || Number(resolvedReanimeIdentity?.anilistId) || 0;
+            if (!Number.isSafeInteger(anilistId) || anilistId < 1) return [];
+
+            return [
+                { route: "anime", sourceId: "vidnest", label: "VidNest" },
+                { route: "animepahe", sourceId: "vidnest-animepahe", label: "VidNest · AnimePahe" }
+            ].map(({ route, sourceId, label }) => {
+                const url = new URL("/" + route + "/" + anilistId + "/" + safeEpisode + "/" + language, "https://vidnest.fun");
+                return {
+                    sourceId,
+                    idType: label,
+                    serverName: label,
+                    language,
+                    track: language,
+                    url: url.toString()
+                };
+            });
+        }
+
+        async function loadReanimeCandidates(episodeNumber) {
+            const safeEpisode = Number(episodeNumber);
+            if (!Number.isSafeInteger(safeEpisode) || safeEpisode < 1) return [];
+            if (reanimeCandidateCache.has(safeEpisode)) return reanimeCandidateCache.get(safeEpisode);
+            if (reanimeRequests.has(safeEpisode)) return reanimeRequests.get(safeEpisode);
+
+            const request = (async () => {
+                const identity = await resolveReanimeIdentity();
+                if (!identity.anilistId && !identity.malId && !identity.tmdbId && !anime.title) {
+                    reanimeCandidateCache.set(safeEpisode, []);
+                    return [];
+                }
+
+                const endpoint = reanimeApi + "/flix/" + (identity.anilistId || 0) + "/" + safeEpisode;
+                const url = new URL(endpoint, window.location.href);
+                if (identity.malId) url.searchParams.set("mal", String(identity.malId));
+                if (anime.title) url.searchParams.set("title", anime.title);
+                if (identity.tmdbId) {
+                    url.searchParams.set("tmdb", String(identity.tmdbId));
+                    url.searchParams.set("season", String(identity.season));
+                }
+
+                const response = await fetch(url.toString(), {
+                    headers: { Accept: "application/json" },
+                    signal: AbortSignal.timeout(12000)
+                });
+                if (!response.ok) throw new Error("Re:ANIME lookup returned HTTP " + response.status);
+                const payload = await response.json();
+                if (payload?.success !== true || !Array.isArray(payload.servers)) {
+                    throw new Error(payload?.error || "Re:ANIME returned no server list");
+                }
+
+                const candidates = payload.servers.map((server, index) => {
+                    const dataType = String(server.dataType || "").trim().toLowerCase();
+                    const language = ["sub", "s-sub"].includes(dataType) ? "sub"
+                        : ["dub", "s-dub"].includes(dataType) ? "dub" : "";
+                    let url;
+                    try { url = new URL(String(server.dataLink || "")); } catch { return null; }
+                    const allowedHost = url.hostname === "flixcloud.cc" || url.hostname.endsWith(".flixcloud.cc");
+                    if (!language || url.protocol !== "https:" || !allowedHost || !url.pathname.startsWith("/e/")) return null;
+                    const serverName = String(server.serverName || "Server").slice(0, 40);
+                    return {
+                        sourceId: "reanime",
+                        idType: "Re:ANIME · " + serverName,
+                        language,
+                        serverName,
+                        url: url.href,
+                        serverIndex: index
+                    };
+                }).filter(Boolean);
+
+                candidates.sort((a, b) => {
+                    const order = (name) => name === "HD-2" ? 0 : name === "HD-1" ? 1 : 2;
+                    return order(a.serverName) - order(b.serverName) || a.serverIndex - b.serverIndex;
+                });
+                reanimeCandidateCache.set(safeEpisode, candidates);
+                return candidates;
+            })().catch((error) => {
+                console.warn("Could not load Re:ANIME backup sources:", error.message);
+                return [];
+            }).finally(() => {
+                reanimeRequests.delete(safeEpisode);
+            });
+
+            reanimeRequests.set(safeEpisode, request);
+            return request;
+        }
+
+        function getPlaybackCandidates(episodeNumber, language = currentLanguage) {
+            if (idSource === "hanimu") {
+                const hanimuCandidates = [];
+                const selectedEpisode = episodes.find((item) => Number(item.number) === Number(episodeNumber));
+                const slug = String(selectedEpisode?.stream || selectedEpisode?.slug || anime.hanimuStream || anime.hanimuSlug || anime.id || "");
+                if (language === "sub" && /^[A-Za-z0-9_-]{1,180}$/.test(slug)) {
+                    hanimuCandidates.push({
+                        sourceId: "hanimu",
+                        idType: "Hanimu",
+                        serverName: "Hanimu",
+                        language: "sub",
+                        url: hanimuStreamApi + "/stream/" + encodeURIComponent(slug) + "/master.m3u8"
+                    });
+                }
+                hanimuCandidates.push(...getReanimeCandidates(episodeNumber, language));
+                return hanimuCandidates;
+            }
+            const candidates = [];
+            const catalogEpisode = episodeEmbedIds.get(episodeNumber);
+
+            if (catalogEpisode?.embeds?.[language] && catalogEpisode.tracks[language] !== false) {
+                candidates.push({ sourceId: "anikoto", idType: "Anikoto embed", url: catalogEpisode.embeds[language] });
+            }
+
+            if (catalogEpisode?.id && catalogEpisode.tracks[language] !== false) {
+                const route = "/stream/s-2/" + encodeURIComponent(catalogEpisode.id) + "/" + language;
+                const url = new URL(route, megaPlay.origin);
+                url.searchParams.set("color", "8065ff");
+                url.searchParams.set("autoplay", playbackSettings.autoplay ? "1" : "0");
+                candidates.push({ sourceId: "megaplay", idType: "MegaPlay", url: url.toString() });
+            }
+
+            candidates.push(...getReanimeCandidates(episodeNumber, language));
+            candidates.push(...getZokoCandidates(episodeNumber, language));
+            candidates.push(...getVidNestCandidates(episodeNumber, language));
+            return candidates;
+        }
+
+        function getPlaybackChoiceKey(candidate) {
+            if (candidate.sourceId === "zokoanime") return "zokoanime:" + candidate.idNamespace + ":" + candidate.track;
+            if (candidate.sourceId !== "reanime") return candidate.sourceId;
+            const serverKey = String(candidate.serverName || "server").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            return "reanime:" + (serverKey || "server") + ":" + String(candidate.serverIndex ?? 0);
+        }
+
+        function playbackChoiceMatches(candidate, choiceKey) {
+            if (choiceKey === "reanime") return candidate.sourceId === "reanime";
+            return getPlaybackChoiceKey(candidate) === choiceKey;
+        }
+
+        function getPlaybackChoiceLabel(candidate) {
+            if (candidate.sourceId === "anikoto") return "Anikoto";
+            if (candidate.sourceId === "megaplay") return "MegaPlay";
+            return candidate.serverName || "Re:ANIME";
+        }
+
+        function makePlaybackChoiceButton(label, choiceKey, language, active, disabled = false, title = "") {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "source-option" + (active ? " active" : "");
+            button.dataset.sourceChoice = choiceKey;
+            button.dataset.sourceChoiceLanguage = language;
+            button.setAttribute("aria-pressed", String(active));
+            button.textContent = label;
+            button.disabled = disabled;
+            if (title) button.title = title;
+            return button;
+        }
+
+        function renderPlaybackSourceOptions(episodeNumber = episodes[currentEpisode]?.number) {
+            const safeEpisode = Number(episodeNumber);
+            const reanimePending = reanimeRequests.has(safeEpisode);
+            const candidatesByLanguage = new Map(["sub", "dub"].map((language) => [
+                language,
+                episodeNumber ? getPlaybackCandidates(episodeNumber, language) : []
+            ]));
+            const hasPreferredChoice = [...candidatesByLanguage.values()].some((candidates) => candidates.some((candidate) => playbackChoiceMatches(candidate, playbackSourcePreference)));
+            const preferenceWaitingForReanime = playbackSourcePreference === "reanime" ||
+                (typeof playbackSourcePreference === "string" && playbackSourcePreference.startsWith("reanime:"));
+            if (playbackSourcePreference !== "auto" && !hasPreferredChoice && !trackLookupPending && !(preferenceWaitingForReanime && reanimePending)) {
+                playbackSourcePreference = "auto";
+            }
+
+            ["sub", "dub"].forEach((language) => {
+                const container = $(language === "sub" ? "#subSourceOptions" : "#dubSourceOptions");
+                if (!container) return;
+                const candidates = candidatesByLanguage.get(language) || [];
+                const seenChoices = new Set();
+                const firstPreferredCandidate = candidates.find((candidate) => playbackChoiceMatches(candidate, playbackSourcePreference));
+                container.replaceChildren();
+                container.appendChild(makePlaybackChoiceButton(
+                    "Auto",
+                    "auto",
+                    language,
+                    language === currentLanguage && playbackSourcePreference === "auto",
+                    candidates.length === 0 && !reanimePending,
+                    "Try the available players in order"
+                ));
+
+                candidates.forEach((candidate) => {
+                    const choiceKey = getPlaybackChoiceKey(candidate);
+                    if (seenChoices.has(choiceKey)) return;
+                    seenChoices.add(choiceKey);
+                    const active = language === currentLanguage && playbackChoiceMatches(candidate, playbackSourcePreference) &&
+                        (playbackSourcePreference !== "reanime" || candidate === firstPreferredCandidate);
+                    container.appendChild(makePlaybackChoiceButton(
+                        getPlaybackChoiceLabel(candidate),
+                        choiceKey,
+                        language,
+                        active,
+                        false,
+                        candidate.idType
+                    ));
+                });
+
+                if (reanimePending && !candidates.some((candidate) => candidate.sourceId === "reanime")) {
+                    const checking = document.createElement("span");
+                    checking.className = "source-options-empty";
+                    checking.textContent = "Checking Re:ANIME…";
+                    container.appendChild(checking);
+                } else if (candidates.length === 0 && !reanimePending) {
+                    const empty = document.createElement("span");
+                    empty.className = "source-options-empty";
+                    empty.textContent = "No servers found";
+                    container.appendChild(empty);
+                }
+            });
+        }
+
+        function savePlaybackSourcePreference(sourceId) {
+            playbackSourcePreference = sourceId || "auto";
+            savedProfileSettings = { ...savedProfileSettings, playbackSource: playbackSourcePreference };
+            try { localStorage.setItem("voidanime-settings", JSON.stringify(savedProfileSettings)); }
+            catch { showToast("Player source preference could not be saved in this browser"); }
+            renderPlaybackSourceOptions();
+        }
+
+        function loadSelectedPlaybackSource() {
+            const episodeNumber = episodes[currentEpisode]?.number;
+            if (!episodeNumber) {
+                showNoProviderFound("No episode is selected.");
+                return;
+            }
+            const candidates = getPlaybackCandidates(episodeNumber);
+            let candidateIndex = playbackSourcePreference === "auto"
+                ? 0
+                : candidates.findIndex((candidate) => playbackChoiceMatches(candidate, playbackSourcePreference));
+            const candidateAvailable = candidateIndex >= 0 && candidateIndex < candidates.length;
+            const waitingForSelectedReanime = playbackSourcePreference === "reanime" ||
+                (typeof playbackSourcePreference === "string" && playbackSourcePreference.startsWith("reanime:"));
+            const autoWaitingForPreferredSources = playbackSourcePreference === "auto" && candidates.length > 0 &&
+                candidates.every((candidate) => candidate.sourceId === "zokoanime") &&
+                (trackLookupPending || reanimeRequests.has(Number(episodeNumber)));
+            const shouldWaitForReanime = playbackSourcePreference === "auto"
+                ? candidates.length === 0
+                : waitingForSelectedReanime;
+            const waitingForPreferredReanime = shouldWaitForReanime && reanimeRequests.has(Number(episodeNumber));
+            if (autoWaitingForPreferredSources || (!candidateAvailable && (trackLookupPending || waitingForPreferredReanime))) {
+                clearTimeout(providerFallbackTimer);
+                playbackAttemptSequence += 1;
+                currentPlayerOrigin = "";
+                $("#videoPlayer").src = "about:blank";
+                $("#playerEmpty").classList.remove("show");
+                $("#playbackState").textContent = trackLookupPending ? "Checking available sources…" : "Looking up Re:ANIME sources…";
+                $("#sourceNote").textContent = trackLookupPending ? "Checking the catalog and backup player." : "Checking the backup player for this episode.";
+                return;
+            }
+            if (!candidateAvailable && playbackSourcePreference !== "auto") {
+                playbackSourcePreference = "auto";
+                renderPlaybackSourceOptions(episodeNumber);
+                candidateIndex = 0;
+            }
+            loadPlaybackSource(candidateIndex);
+        }
+
+        function selectPlaybackLanguage(language) {
+            if (!['sub', 'dub'].includes(language)) return;
+            currentLanguage = language;
+            attemptedLanguages = new Set([language]);
+            updateLanguageButtons();
+            loadSelectedPlaybackSource();
+        }
+
+        function selectPlaybackChoice(language, choiceKey) {
+            if (!['sub', 'dub'].includes(language)) return;
+            currentLanguage = language;
+            attemptedLanguages = new Set([language]);
+            savePlaybackSourcePreference(choiceKey || "auto");
+            updateLanguageButtons();
+            loadSelectedPlaybackSource();
+        }
+
+        function showNoProviderFound(reason) {
+            clearTimeout(providerFallbackTimer);
+            playbackAttemptSequence += 1;
+            stopHanimuVideo();
+            $("#hanimuVideo").hidden = true;
+            $("#videoPlayer").src = "about:blank";
+            $("#videoPlayer").hidden = false;
+            $("#playerEmpty").classList.add("show");
+            $("#emptyTitle").textContent = "Could not start this stream";
+            $("#emptyMessage").textContent = (reason || "No playable source was listed for this episode.") + " Retry or choose another audio track or episode.";
+            $("#playbackState").textContent = "Playback unavailable";
+            $("#sourceNote").textContent = reason || "No playable source was listed for this episode.";
+            $("#sourceNote").classList.add("warning");
+        }
+
+        function stopHanimuVideo() {
+            if (currentHanimuHls) {
+                currentHanimuHls.destroy();
+                currentHanimuHls = null;
+            }
+            const video = $("#hanimuVideo");
+            if (!video) return;
+            video.onloadedmetadata = null;
+            video.onerror = null;
+            video.onended = null;
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+        }
+
+        function loadPlaybackSource(candidateIndex = 0) {
+            clearTimeout(providerFallbackTimer);
+            const episode = episodes[currentEpisode];
+            if (!episode) return;
+            const candidates = getPlaybackCandidates(episode.number);
+            const candidate = candidates[candidateIndex];
+            currentProviderCandidate = candidateIndex;
+            const attemptId = ++playbackAttemptSequence;
+
+            if (!candidate) {
+                showNoProviderFound();
+                return;
+            }
+
+            stopHanimuVideo();
+            $("#hanimuVideo").hidden = true;
+            $("#videoPlayer").hidden = false;
+            if (candidate.sourceId === "hanimu") {
+                $("#playerEmpty").classList.remove("show");
+                $("#videoPlayer").src = "about:blank";
+                $("#videoPlayer").hidden = true;
+                $("#hanimuVideo").hidden = false;
+                currentPlayerOrigin = window.location.origin;
+                $("#playbackState").textContent = "Loading Hanimu stream…";
+                $("#sourceNote").textContent = "Hanimu · SUB";
+                $("#sourceNote").classList.remove("warning");
+                if (!window.Hls && !$("#hanimuVideo").canPlayType("application/vnd.apple.mpegurl")) {
+                    showNoProviderFound("This browser could not load the HLS video player.");
+                    return;
+                }
+                const video = $("#hanimuVideo");
+                video.onloadedmetadata = () => {
+                    if (attemptId !== playbackAttemptSequence) return;
+                    clearTimeout(providerFallbackTimer);
+                    setTrackStatus("sub", "available");
+                    $("#playbackState").textContent = "Stream loaded · Hanimu";
+                    video.play().catch(() => {});
+                };
+                video.onerror = () => {
+                    if (attemptId === playbackAttemptSequence) showNoProviderFound("The Hanimu video stream could not be loaded.");
+                };
+                video.onended = () => {
+                    if (playbackSettings.autoNext && currentEpisode < episodes.length - 1) playEpisode(currentEpisode + 1);
+                };
+                if (window.Hls && window.Hls.isSupported()) {
+                    currentHanimuHls = new window.Hls({ enableWorker: true });
+                    currentHanimuHls.on(window.Hls.Events.ERROR, (_event, data) => {
+                        if (attemptId !== playbackAttemptSequence || !data.fatal) return;
+                        console.warn("Hanimu HLS error:", data);
+                        showNoProviderFound("The Hanimu stream returned a playback error.");
+                    });
+                    currentHanimuHls.loadSource(candidate.url);
+                    currentHanimuHls.attachMedia(video);
+                } else {
+                    video.src = candidate.url;
+                }
+                providerFallbackTimer = window.setTimeout(() => {
+                    if (attemptId === playbackAttemptSequence) showNoProviderFound("The Hanimu stream timed out while loading.");
+                }, 30000);
+                return;
+            }
+
+            $("#playerEmpty").classList.remove("show");
+            try { currentPlayerOrigin = new URL(candidate.url).origin; } catch { currentPlayerOrigin = ""; }
+            if (candidate.sourceId === "anikoto") {
+                $("#videoPlayer").addEventListener("load", () => {
+                    if (attemptId !== playbackAttemptSequence || candidateIndex !== currentProviderCandidate) return;
+                    clearTimeout(providerFallbackTimer);
+                    setTrackStatus(currentLanguage, "available");
+                    $("#playbackState").textContent = "Stream loaded · Anikoto";
+                    $("#sourceNote").textContent = "Anikoto · " + currentLanguage.toUpperCase();
+                    $("#sourceNote").classList.remove("warning");
+                }, { once: true });
+            } else if (candidate.sourceId === "reanime") {
+                $("#videoPlayer").addEventListener("load", () => {
+                    if (attemptId !== playbackAttemptSequence || candidateIndex !== currentProviderCandidate) return;
+                    // FlixCloud initializes its own one-time playback token inside the
+                    // iframe. Don't treat a loaded embed without a postMessage event as
+                    // a failed stream and reload it, which would request another token.
+                    clearTimeout(providerFallbackTimer);
+                    $("#playbackState").textContent = "Player loaded · Re:ANIME";
+                    $("#sourceNote").textContent = candidate.idType + " · " + currentLanguage.toUpperCase();
+                    $("#sourceNote").classList.remove("warning");
+                }, { once: true });
+            } else if (candidate.sourceId === "zokoanime") {
+                $("#videoPlayer").addEventListener("load", () => {
+                    if (attemptId !== playbackAttemptSequence || candidateIndex !== currentProviderCandidate) return;
+                    $("#playbackState").textContent = "Player loaded · ZokoAnime";
+                    $("#sourceNote").textContent = candidate.idType + " · " + currentLanguage.toUpperCase();
+                    $("#sourceNote").classList.remove("warning");
+                }, { once: true });
+            }
+            $("#videoPlayer").src = candidate.url;
+            $("#playbackState").textContent = "Loading stream · " + candidate.idType;
+            const nextIdType = candidates[candidateIndex + 1]?.idType;
+            $("#sourceNote").textContent = nextIdType
+                ? "Trying " + candidate.idType + " · " + nextIdType + " is the fallback."
+                : candidate.idType + " · " + currentLanguage.toUpperCase();
+            $("#sourceNote").classList.remove("warning");
+            const timeoutMs = candidate.sourceId === "anikoto" || candidate.sourceId === "zokoanime" || candidate.sourceId === "vidnest" || candidate.sourceId === "vidnest-animepahe" ? 30000
+                : candidate.sourceId === "reanime" ? 20000 : 12000;
+            providerFallbackTimer = window.setTimeout(() => {
+                if (attemptId === playbackAttemptSequence && candidateIndex === currentProviderCandidate) {
+                    handleProviderError("did not start within " + Math.round(timeoutMs / 1000) + " seconds", false);
+                }
+            }, timeoutMs);
+        }
+
+        async function handleProviderError(reason = "reported a playback error", unavailable = true) {
+            clearTimeout(providerFallbackTimer);
+            if (!episodes[currentEpisode]) return;
+            const episodeNumber = episodes[currentEpisode].number;
+            let candidates = getPlaybackCandidates(episodeNumber);
+            let nextCandidateIndex = currentProviderCandidate + 1;
+            if (nextCandidateIndex >= candidates.length && !reanimeCandidateCache.has(Number(episodeNumber))) {
+                const attemptId = playbackAttemptSequence;
+                const episodeIndex = currentEpisode;
+                $("#playbackState").textContent = "Checking backup player…";
+                await loadReanimeCandidates(episodeNumber);
+                if (episodeIndex !== currentEpisode || attemptId !== playbackAttemptSequence) return;
+                renderPlaybackSourceOptions(episodeNumber);
+                candidates = getPlaybackCandidates(episodeNumber);
+                nextCandidateIndex = currentProviderCandidate + 1;
+            }
+            if (nextCandidateIndex < candidates.length) {
+                if (playbackSourcePreference !== "auto" && !playbackChoiceMatches(candidates[nextCandidateIndex], playbackSourcePreference)) {
+                    savePlaybackSourcePreference("auto");
+                }
+                $("#playbackState").textContent = "Trying stream · " + candidates[nextCandidateIndex].idType;
+                $("#sourceNote").textContent = candidates[currentProviderCandidate].idType + " " + reason + ". Trying " + candidates[nextCandidateIndex].idType + "…";
+                $("#sourceNote").classList.add("warning");
+                loadPlaybackSource(nextCandidateIndex);
+                return;
+            }
+
+            setTrackStatus(currentLanguage, unavailable ? "unavailable" : "unknown");
+            const otherLanguage = currentLanguage === "sub" ? "dub" : "sub";
+            if (!attemptedLanguages.has(otherLanguage) && getTrackStatus(otherLanguage) !== "unavailable") {
+                attemptedLanguages.add(otherLanguage);
+                currentLanguage = otherLanguage;
+                $("#playbackState").textContent = "Trying " + currentLanguage.toUpperCase();
+                $("#sourceNote").textContent = "This source could not start the first audio track. Trying " + currentLanguage.toUpperCase() + "…";
+                $("#sourceNote").classList.add("warning");
+                updateLanguageButtons();
+                loadSelectedPlaybackSource();
+                return;
+            }
+            showNoProviderFound(unavailable
+                ? "No available player could start this episode in the selected audio track."
+                : "The player timed out while connecting. This audio track has not been marked unavailable.");
+        }
+
+        function playEpisode(index, broadcast = true) {
+            if (index < 0 || index >= episodes.length) return;
+            currentEpisode = index;
+            clearTimeout(providerFallbackTimer);
+            playbackAttemptSequence += 1;
+            currentProviderCandidate = 0;
+            stopHanimuVideo();
+            $("#hanimuVideo").hidden = true;
+            $("#videoPlayer").hidden = false;
+            attemptedLanguages = new Set([currentLanguage]);
+            const episode = episodes[index];
+            saveContinueProgress(0, 0, false);
+            $("#videoPlayer").src = "about:blank";
+            currentPlayerOrigin = "";
+            autoNextTriggeredFor = null;
+            const updatedUrl = new URL(window.location.href);
+            if (anime.id && anime.id !== "unknown") {
+                updatedUrl.pathname = getCompactWatchPath(episode.number);
+                ["id", "idSource", "mal", "tmdb", "season", "title", "poster", "description", "format", "score", "year", "episodes", "genres", "status", "nextEpisode", "episode"]
+                    .forEach((key) => updatedUrl.searchParams.delete(key));
+            } else {
+                updatedUrl.searchParams.set("episode", String(episode.number));
+            }
+            window.history.replaceState({}, "", updatedUrl);
+            episodeRangeStart = getEpisodeRangeStart(episode.number);
+            $("#episodeEyebrow").textContent = "Season 1 · Episode " + episode.number;
+            $("#episodeTitle").textContent = "Episode " + episode.number + " · " + episode.title;
+            renderEpisodes();
+            if (getTrackStatus(currentLanguage, index) === "unavailable") {
+                currentLanguage = selectAvailableLanguage(index);
+                attemptedLanguages = new Set([currentLanguage]);
+            }
+            if (getTrackStatus(currentLanguage, index) === "unknown") setTrackStatus(currentLanguage, "checking", index);
+            const reanimeLookup = loadReanimeCandidates(episode.number);
+            updateLanguageButtons();
+            renderPlaybackSourceOptions(episode.number);
+            loadSelectedPlaybackSource();
+            reanimeLookup.then(() => {
+                if (currentEpisode !== index) return;
+                const otherLanguage = currentLanguage === "sub" ? "dub" : "sub";
+                if (getTrackStatus(currentLanguage, index) !== "available" && getTrackStatus(otherLanguage, index) === "available") {
+                    currentLanguage = otherLanguage;
+                    attemptedLanguages = new Set([currentLanguage]);
+                }
+                renderPlaybackSourceOptions(episode.number);
+                const currentUrl = $("#videoPlayer").getAttribute("src") || "";
+                const preferredCandidate = getPlaybackCandidates(episode.number)
+                    .find((candidate) => playbackSourcePreference === "auto" || playbackChoiceMatches(candidate, playbackSourcePreference));
+                if (currentUrl === "about:blank" || (playbackSourcePreference !== "auto" && currentUrl !== preferredCandidate?.url)) {
+                    loadSelectedPlaybackSource();
+                }
+                updateLanguageButtons();
+                if (getTrackStatus("sub", index) === "unavailable" && getTrackStatus("dub", index) === "unavailable") {
+                    trackStatusText = "No tracks available";
+                    updateLanguageButtons();
+                }
+            });
+        }
+
+        function handlePlayerMessage(event) {
+            if (!currentPlayerOrigin || event.origin !== currentPlayerOrigin) return;
+            if (event.source !== $("#videoPlayer").contentWindow) return;
+
+            let data = event.data;
+            if (typeof data === "string") {
+                try { data = JSON.parse(data); } catch { return; }
+            }
+            if (!data || typeof data !== "object") return;
+
+            const messageType = String(data.event || data.type || data.action || "").toLowerCase();
+            if (messageType.includes("error") || data.success === false) {
+                handleProviderError("reported a playback error", true);
+            } else if (["time", "progress", "watching-log"].includes(messageType)) {
+                clearTimeout(providerFallbackTimer);
+                setTrackStatus(currentLanguage, "available");
+                const candidate = getPlaybackCandidates(episodes[currentEpisode]?.number)[currentProviderCandidate];
+                const sourceName = candidate?.idType || megaPlay.name;
+                const timeData = data.data && typeof data.data === "object" ? { ...data, ...data.data } : data;
+                const positionValue = timeData.currentTime ?? timeData.current_time ?? timeData.position ?? timeData.time ?? timeData.watched;
+                const durationValue = timeData.duration ?? timeData.durationSeconds ?? timeData.totalTime ?? timeData.total_time;
+                const toSeconds = (value) => {
+                    if (Number.isFinite(Number(value))) return Number(value);
+                    if (typeof value === "string" && value.includes(":")) {
+                        const parts = value.split(":").map(Number);
+                        if (parts.every(Number.isFinite)) return parts.reduce((total, part) => total * 60 + part, 0);
+                    }
+                    return 0;
+                };
+                const playbackPosition = toSeconds(positionValue);
+                const playbackDuration = toSeconds(durationValue);
+                if (playbackPosition > 0 && Date.now() - lastContinueSaveAt > 12000) {
+                    lastContinueSaveAt = Date.now();
+                    saveContinueProgress(playbackPosition, playbackDuration, false);
+                }
+                $("#playbackState").textContent = "Now playing · " + sourceName;
+                $("#sourceNote").textContent = sourceName + " · " + currentLanguage.toUpperCase();
+                $("#sourceNote").classList.remove("warning");
+            } else if (["complete", "ended", "finish"].includes(messageType)) {
+                clearTimeout(providerFallbackTimer);
+                setTrackStatus(currentLanguage, "available");
+                $("#playbackState").textContent = "Episode complete";
+                saveContinueProgress(0, 0, true);
+                if (playbackSettings.autoNext && currentEpisode < episodes.length - 1 && autoNextTriggeredFor !== episodes[currentEpisode]?.number) {
+                    autoNextTriggeredFor = episodes[currentEpisode]?.number;
+                    const completedIndex = currentEpisode;
+                    window.setTimeout(() => {
+                        if (currentEpisode === completedIndex) playEpisode(completedIndex + 1);
+                    }, 650);
+                }
+            }
+        }
+
+        function showToast(message) {
+            const toast = $("#toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+        }
+
+        $("#expandPlayerBtn").addEventListener("click", (event) => {
+            const expanded = document.querySelector(".watch-layout").classList.toggle("player-expanded");
+            document.querySelector(".recommend-panel").hidden = expanded;
+            event.currentTarget.setAttribute("aria-pressed", String(expanded));
+            event.currentTarget.innerHTML = '<span class="action-glyph" aria-hidden="true">⛶</span> ' + (expanded ? "Collapse" : "Expand");
+        });
+        $("#lightsBtn").addEventListener("click", (event) => {
+            const dimmed = $("#lightsOffOverlay").hidden;
+            $("#lightsOffOverlay").hidden = !dimmed;
+            event.currentTarget.setAttribute("aria-pressed", String(dimmed));
+            event.currentTarget.innerHTML = '<span class="action-glyph" aria-hidden="true">☼</span> ' + (dimmed ? "Light on" : "Light");
+        });
+        document.querySelectorAll("[data-playback-setting]").forEach((button) => button.addEventListener("click", () => {
+            const setting = button.dataset.playbackSetting;
+            playbackSettings[setting] = !playbackSettings[setting];
+            savePlaybackSettings();
+            renderPlaybackSettings();
+            if (setting === "autoplay") showToast("Auto Play applies to the next stream load");
+            if (setting === "autoSkip" && playbackSettings.autoSkip) showToast("Auto Skip is on; this stream has no intro/outro timing markers");
+        }));
+        $("#addToListBtn").addEventListener("click", () => {
+            let list = readSavedAnimeList();
+            const saved = isAnimeSaved();
+            let changedItem = null;
+            if (saved) {
+                changedItem = list.find(matchesCurrentAnime) || null;
+                list = list.filter((item) => !matchesCurrentAnime(item));
+                showToast("Removed from your watch list");
+            } else {
+                changedItem = {
+                    id: anime.id, idSource: anime.idSource, malId: Number(anime.malId) || null, title: anime.title, poster: anime.poster,
+                    score: anime.score, year: anime.year, format: anime.format, episodes: anime.episodes,
+                    genres: anime.genres, status: "planned", progress: 0, addedAt: Date.now()
+                };
+                list.push(changedItem);
+                showToast("Added to your watch list");
+            }
+            try {
+                localStorage.setItem(savedListKey, JSON.stringify(list));
+                renderSavedListButton();
+            } catch { showToast("Watch list could not be saved in this browser"); }
+        });
+
+        $("#previousBtn").addEventListener("click", () => playEpisode(currentEpisode - 1));
+        $("#nextBtn").addEventListener("click", () => playEpisode(currentEpisode + 1));
+        $("#sourcePicker")?.addEventListener("click", (event) => {
+            const choiceButton = event.target.closest("[data-source-choice]");
+            if (choiceButton && !choiceButton.disabled) {
+                selectPlaybackChoice(choiceButton.dataset.sourceChoiceLanguage, choiceButton.dataset.sourceChoice);
+                return;
+            }
+            const languageButton = event.target.closest("[data-source-language-button]");
+            if (languageButton) selectPlaybackLanguage(languageButton.dataset.sourceLanguageButton);
+        });
+        $("#episodeRange").addEventListener("change", (event) => {
+            episodeRangeStart = Number(event.target.value) || 1;
+            renderEpisodes();
+        });
+        $("#episodeNumber").addEventListener("change", (event) => {
+            const field = event.currentTarget;
+            const requestedNumber = Number(field.value);
+            const episodeIndex = episodes.findIndex((episode) => episode.number === requestedNumber);
+            if (!Number.isInteger(requestedNumber) || episodeIndex < 0) {
+                field.setCustomValidity("That episode number is not available yet.");
+                field.reportValidity();
+                return;
+            }
+
+            field.setCustomValidity("");
+            episodeRangeStart = getEpisodeRangeStart(requestedNumber);
+            renderEpisodes();
+            const target = $("#episodeGrid [data-episode-number=\"" + requestedNumber + "\"]");
+            target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            target?.focus({ preventScroll: true });
+        });
+        $("#retryStreamBtn").addEventListener("click", async () => {
+            const episode = episodes[currentEpisode];
+            if (episode && !episodeEmbedIds.has(episode.number) && !trackLookupPending) {
+                trackLookupPending = true;
+                trackStatusText = "Retrying catalog lookup…";
+                updateLanguageButtons();
+                try {
+                    const metadataLoaded = await loadAnikotoTrackAvailability();
+                    trackLookupPending = false;
+                    if (metadataLoaded) {
+                        trackStatusText = "";
+                        currentLanguage = selectAvailableLanguage(currentEpisode);
+                        updateLanguageButtons();
+                        playEpisode(currentEpisode);
+                        return;
+                    }
+                    trackStatusText = "No catalog episode ID found; retrying available players…";
+                } catch (error) {
+                    console.warn("Could not retry MegaPlay catalog lookup:", error);
+                    trackLookupPending = false;
+                    trackStatusText = window.location.protocol === "file:"
+                        ? "Start local server to check tracks"
+                        : "Track data unavailable";
+                }
+                updateLanguageButtons();
+            }
+
+            attemptedLanguages = new Set([currentLanguage]);
+            const episodeNumber = episodes[currentEpisode]?.number;
+            if (episodeNumber) {
+                loadReanimeCandidates(episodeNumber).then(() => {
+                    if (episodes[currentEpisode]?.number !== episodeNumber) return;
+                    const otherLanguage = currentLanguage === "sub" ? "dub" : "sub";
+                    if (getTrackStatus(currentLanguage) !== "available" && getTrackStatus(otherLanguage) === "available") {
+                        currentLanguage = otherLanguage;
+                        attemptedLanguages = new Set([currentLanguage]);
+                    }
+                    updateLanguageButtons();
+                    renderPlaybackSourceOptions(episodeNumber);
+                    const currentUrl = $("#videoPlayer").getAttribute("src") || "";
+                    const preferredCandidate = getPlaybackCandidates(episodeNumber)
+                        .find((candidate) => playbackSourcePreference === "auto" || playbackChoiceMatches(candidate, playbackSourcePreference));
+                    if (currentUrl === "about:blank" || (playbackSourcePreference !== "auto" && currentUrl !== preferredCandidate?.url)) {
+                        loadSelectedPlaybackSource();
+                    }
+                });
+            }
+            loadSelectedPlaybackSource();
+        });
+        $("#videoPlayer").addEventListener("error", () => handleProviderError("failed to load", false));
+        window.addEventListener("message", handlePlayerMessage);
+        $("#siteSearch").addEventListener("input", (event) => {
+            const query = event.currentTarget.value.trim();
+            const sequence = ++siteSearchSequence;
+            window.clearTimeout(siteSearchTimer);
+            if (!query) {
+                setSearchExpanded(false);
+                $("#siteSearchResults").replaceChildren();
+                return;
+            }
+            if (query.length < 2) {
+                renderSiteSearchResults([], "Type at least 2 characters to search.");
+                return;
+            }
+            renderSiteSearchResults([], "Searching AniList…");
+            siteSearchTimer = window.setTimeout(() => {
+                searchAniListCatalog(query, sequence).catch((error) => {
+                    if (sequence !== siteSearchSequence) return;
+                    console.warn("Watch-page search failed:", error);
+                    renderSiteSearchResults([], "Search is unavailable right now. Please try again.", query);
+                });
+            }, 280);
+        });
+        $("#siteSearch").addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown") {
+                if (selectSiteSearchOption(siteSearchSelectedIndex + 1)) event.preventDefault();
+            } else if (event.key === "ArrowUp") {
+                if (selectSiteSearchOption(siteSearchSelectedIndex < 0 ? 0 : siteSearchSelectedIndex - 1)) event.preventDefault();
+            } else if (event.key === "Enter") {
+                event.preventDefault();
+                const selected = $("#siteSearchResults").querySelector(".site-search-option[aria-selected='true']");
+                if (selected) {
+                    selected.click();
+                    return;
+                }
+                const query = event.currentTarget.value.trim();
+                if (query) {
+                    const destination = new URL("/home/search.html", window.location.origin);
+                    destination.searchParams.set("mode", "anime");
+                    destination.searchParams.set("search", query);
+                    window.location.href = destination.toString();
+                }
+            } else if (event.key === "Escape") {
+                setSearchExpanded(false);
+                event.currentTarget.removeAttribute("aria-activedescendant");
+            }
+        });
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".header-search")) setSearchExpanded(false);
+        });
+        $("#shareBtn").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showToast("Watch link copied");
+            } catch {
+                showToast("Copy the page address to share this anime");
+            }
+        });
+
+        const fallbackRecommendations = [];
+
+        function renderRecommendations(items) {
+            const list = $("#recommendList");
+            list.innerHTML = "";
+            items.slice(0, 4).forEach((item) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "recommend-card";
+                card.disabled = !["anilist", "hanimu"].includes(item.idSource) || !item.id;
+                const poster = document.createElement("span");
+                poster.className = "recommend-poster";
+                poster.style.background = item.color || "linear-gradient(145deg,#3567a4,#15203c)";
+                const posterUrl = item.coverImage?.extraLarge || item.coverImage?.large || item.coverImage?.medium;
+                if (posterUrl) {
+                    const image = document.createElement("img");
+                    image.src = posterUrl;
+                    image.alt = "";
+                    image.loading = "lazy";
+                    poster.appendChild(image);
+                }
+                const info = document.createElement("span");
+                info.className = "recommend-info";
+                const title = document.createElement("span");
+                title.className = "recommend-title";
+                title.textContent = item.title?.english || item.title?.romaji || item.title || "Anime";
+                const meta = document.createElement("span");
+                meta.className = "recommend-meta";
+                meta.textContent = [item.format || "TV", item.seasonYear || item.year].filter(Boolean).join(" · ");
+                const score = document.createElement("span");
+                score.className = "recommend-score";
+                score.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6 6.6 1-4.8 4.7 1.1 6.7-5.8-3.2-5.8 3.2 1.1-6.7-4.8-4.7 6.6-1z"/></svg>';
+                score.appendChild(document.createTextNode(item.averageScore ? (item.averageScore / 10).toFixed(1) : item.score || "—"));
+                poster.insertAdjacentHTML("beforeend", window.AnimeCosmicCardMetadata?.renderImageBadges(item, { compact: true }) || "");
+                info.append(title, meta, score);
+                card.append(poster, info);
+                card.addEventListener("click", () => {
+                    if (!item.id || !["anilist", "hanimu"].includes(item.idSource)) return;
+                    window.location.href = buildWatchUrl(item).toString();
+                });
+                list.appendChild(card);
+            });
+        }
+
+        async function loadRecommendations() {
+            let items = fallbackRecommendations;
+            try {
+                const data = await getTrendingAnime(1);
+                const trendingItems = (Array.isArray(data.media) ? data.media : [])
+                    .filter((item) => item.idSource === "hanimu" && String(item.id) !== String(anime.id) && item.id);
+                if (trendingItems.length) items = trendingItems;
+            } catch {}
+
+            renderRecommendations(items);
+            if (window.AnimeCosmicCardMetadata) {
+                window.AnimeCosmicCardMetadata.enrichMany(items)
+                    .then(renderRecommendations)
+                    .catch((error) => console.warn("Recommendation badges could not be enriched:", error));
+            }
+        }
+
+        const commentKey = "voidanime-comments-" + encodeURIComponent(anime.id);
+        let comments = [];
+        try { comments = JSON.parse(localStorage.getItem(commentKey) || "[]"); } catch { comments = []; }
+        if (!Array.isArray(comments)) comments = [];
+
+        function renderComments() {
+            const list = $("#commentList");
+            const sorted = [...comments];
+            if ($("#commentSort").value === "top") sorted.sort((a, b) => (b.likes || 0) - (a.likes || 0) || b.created - a.created);
+            else sorted.sort((a, b) => b.created - a.created);
+            $("#commentsCount").textContent = comments.length + " comment" + (comments.length === 1 ? "" : "s");
+            list.innerHTML = "";
+            if (!sorted.length) {
+                const empty = document.createElement("p");
+                empty.className = "empty-comments";
+                empty.textContent = "No comments yet. Start the conversation!";
+                list.appendChild(empty);
+                return;
+            }
+            sorted.forEach((comment) => {
+                const article = document.createElement("article");
+                article.className = "comment";
+                const avatar = document.createElement("span");
+                avatar.className = "comment-avatar";
+                avatar.textContent = comment.name.slice(0, 2).toUpperCase();
+                const copy = document.createElement("div");
+                const head = document.createElement("div");
+                head.className = "comment-head";
+                const name = document.createElement("span");
+                name.className = "comment-name";
+                name.textContent = comment.name;
+                const time = document.createElement("span");
+                time.className = "comment-time";
+                time.textContent = new Date(comment.created).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+                head.append(name, time);
+                const body = document.createElement("p");
+                body.className = "comment-body";
+                body.textContent = comment.text;
+                const like = document.createElement("button");
+                like.type = "button";
+                like.className = "comment-like" + (comment.liked ? " liked" : "");
+                like.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v12H2zm20 1.2c0-1.1-.9-2-2-2h-6.3l1-4.8v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.8 7.4c-.5.5-.8 1.2-.8 1.9V20c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.8z"/></svg>';
+                like.appendChild(document.createTextNode(" " + (comment.likes || 0)));
+                like.addEventListener("click", () => {
+                    const target = comments.find((item) => item.id === comment.id);
+                    if (!target) return;
+                    target.liked = !target.liked;
+                    target.likes = Math.max(0, (target.likes || 0) + (target.liked ? 1 : -1));
+                    saveComments();
+                    renderComments();
+                });
+                copy.append(head, body, like);
+                article.append(avatar, copy);
+                list.appendChild(article);
+            });
+        }
+
+        function saveComments() {
+            try { localStorage.setItem(commentKey, JSON.stringify(comments)); } catch { showToast("Browser storage is unavailable"); }
+        }
+
+        let nextEpisodeCountdownTimer = 0;
+        let activeNextEpisodeAiring = null;
+
+        function nextEpisodeDismissalKey(mediaId) {
+            return "voidanime:next-airing-dismissed:" + mediaId;
+        }
+
+        function isNextEpisodeDismissed(airing) {
+            try {
+                return localStorage.getItem(nextEpisodeDismissalKey(airing.mediaId)) === airing.dismissalValue;
+            } catch {
+                return false;
+            }
+        }
+
+        function formatAiringTimeUtc(timestamp) {
+            const parts = new Intl.DateTimeFormat("en-US", {
+                timeZone: "UTC",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            }).formatToParts(new Date(timestamp * 1000));
+            const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+            return `${values.year}/${values.month}/${values.day} ${values.hour}:${values.minute} ${values.dayPeriod} GMT`;
+        }
+
+        function formatCountdown(secondsRemaining) {
+            const seconds = Math.max(0, Math.floor(secondsRemaining));
+            const units = [
+                ["day", Math.floor(seconds / 86400)],
+                ["hour", Math.floor((seconds % 86400) / 3600)],
+                ["minute", Math.floor((seconds % 3600) / 60)],
+                ["second", seconds % 60]
+            ];
+            return units.map(([unit, count]) => `${count} ${unit}${count === 1 ? "" : "s"}`).join(", ");
+        }
+
+        function renderNextEpisodeCountdown() {
+            const banner = $("#nextEpisodeBanner");
+            const message = $("#nextEpisodeMessage");
+            const airing = activeNextEpisodeAiring;
+            if (!airing || isNextEpisodeDismissed(airing)) {
+                banner.hidden = true;
+                return;
+            }
+
+            const remaining = Math.max(0, airing.airingAt - Math.floor(Date.now() / 1000));
+            const episodeText = airing.episode ? ` (Episode ${airing.episode})` : "";
+            const countdownText = remaining > 0 ? ` (${formatCountdown(remaining)})` : " (scheduled time reached)";
+            message.textContent = `The next episode${episodeText} is predicted to arrive on ${formatAiringTimeUtc(airing.airingAt)}${countdownText}.`;
+            banner.hidden = false;
+        }
+
+        async function getNextEpisodeAiring() {
+            if (idSource === "hanimu") return null;
+            let media = null;
+            let mediaId = idSource === "anilist" && /^\d+$/.test(String(anime.id)) ? Number(anime.id) : 0;
+            let malId = anime.malId || (idSource === "mal" ? anime.id : "");
+
+            if (mediaId) {
+                try { media = await getAnimeById(mediaId); } catch { /* The targeted airing lookup may still work. */ }
+                mediaId = Number(media?.id) || mediaId;
+            } else {
+                if (idSource === "anikoto" && !malId) {
+                    try {
+                        const row = await findAnikotoAnime();
+                        malId = row?.malId || row?.mal_id || "";
+                    } catch { /* Continue with other available identifiers. */ }
+                }
+                if (malId && /^\d+$/.test(String(malId))) {
+                    try { media = await getAnimeByMalId(malId); } catch { /* Schedule fallback below needs a resolved AniList ID. */ }
+                    mediaId = Number(media?.id) || 0;
+                }
+            }
+
+            const now = Math.floor(Date.now() / 1000);
+            const directAiringAt = Number(media?.nextAirTime);
+            if (media && Number.isFinite(directAiringAt) && directAiringAt > now) {
+                return {
+                    mediaId: Number(media.id),
+                    airingAt: directAiringAt,
+                    episode: Number(media.nextAirEpisode) || null
+                };
+            }
+
+            if (mediaId && typeof getAnimeAiringSchedule === "function") {
+                const schedule = await getAnimeAiringSchedule(mediaId, now, now + 30 * 24 * 60 * 60);
+                const next = (schedule?.airingSchedules || [])
+                    .filter((item) => Number(item.airingAt) > now && Number(item.media?.id) === mediaId)
+                    .sort((a, b) => Number(a.airingAt) - Number(b.airingAt))[0];
+                if (next) {
+                    return {
+                        mediaId,
+                        airingAt: Number(next.airingAt),
+                        episode: Number(next.episode) || null
+                    };
+                }
+            }
+            return null;
+        }
+
+        async function loadNextEpisodeCountdown() {
+            try {
+                const airing = await getNextEpisodeAiring();
+                if (!airing || !Number.isFinite(airing.airingAt) || airing.airingAt <= Math.floor(Date.now() / 1000)) return;
+                activeNextEpisodeAiring = {
+                    ...airing,
+                    dismissalValue: `${airing.airingAt}:${airing.episode || ""}`
+                };
+                renderNextEpisodeCountdown();
+                if (!nextEpisodeCountdownTimer) {
+                    nextEpisodeCountdownTimer = window.setInterval(renderNextEpisodeCountdown, 1000);
+                }
+            } catch (error) {
+                console.info("Next episode schedule is unavailable for this title.", error);
+            }
+        }
+
+        $("#dismissNextEpisode").addEventListener("click", () => {
+            if (!activeNextEpisodeAiring) return;
+            try {
+                localStorage.setItem(nextEpisodeDismissalKey(activeNextEpisodeAiring.mediaId), activeNextEpisodeAiring.dismissalValue);
+            } catch { /* The banner is still dismissible for the current page session. */ }
+            $("#nextEpisodeBanner").hidden = true;
+        });
+
+        const mobileRecommendationsQuery = window.matchMedia("(max-width: 780px)");
+        const recommendationsPanel = document.querySelector(".recommend-panel");
+        const watchLayout = document.querySelector(".watch-layout");
+        const detailsSection = document.querySelector('[aria-labelledby="detailsHeading"]');
+        function positionRecommendationsForViewport() {
+            if (!recommendationsPanel || !watchLayout || !detailsSection) return;
+            if (mobileRecommendationsQuery.matches) {
+                if (recommendationsPanel.parentElement !== detailsSection.parentElement) {
+                    detailsSection.after(recommendationsPanel);
+                }
+            } else if (recommendationsPanel.parentElement !== watchLayout) {
+                watchLayout.append(recommendationsPanel);
+            }
+        }
+        positionRecommendationsForViewport();
+        if (mobileRecommendationsQuery.addEventListener) {
+            mobileRecommendationsQuery.addEventListener("change", positionRecommendationsForViewport);
+        } else {
+            mobileRecommendationsQuery.addListener(positionRecommendationsForViewport);
+        }
+
+        async function initializeWatchPage() {
+            setAnimeDetails();
+            if (!await ensureHanimuWatchSource()) return;
+            await loadCompactWatchMetadata();
+            setAnimeDetails();
+            renderPlaybackSettings();
+            renderSavedListButton();
+            renderEpisodes();
+            updateLanguageButtons();
+            initializePlayback();
+            loadRecommendations();
+            loadNextEpisodeCountdown();
+        }
+
+        initializeWatchPage();
+    </script>
+    <script src="../site-header.js?v=20261208-logo-transparent"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+</html>

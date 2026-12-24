@@ -1,0 +1,98 @@
+/* Keep all readable text white throughout HentaiCosmic. */
+html body * {
+    color: #fff !important;
+}
+
+html body *::before,
+html body *::after,
+html body *::marker {
+    color: #fff !important;
+}
+
+html body input::placeholder,
+html body textarea::placeholder,
+html body select::placeholder {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+html body option {
+    color: #fff !important;
+    background-color: #17191d !important;
+}
+
+html body svg text {
+    fill: #fff !important;
+    color: #fff !important;
+}
+
+html body ::selection {
+    color: #fff !important;
+}
+/* Use dark text on the light hero action buttons only. */
+.home-page .hero-buttons .btn-primary,
+.home-page .hero-buttons .btn-primary *,
+.home-page .hero-buttons .btn-primary *::before,
+.anime-detail-body .detail-actions .detail-watch-button,
+.anime-detail-body .detail-actions .detail-watch-button *,
+.anime-detail-body .detail-actions .detail-watch-button *::before,
+.anime-detail-body .detail-actions .detail-list-button:not(.is-saved),
+.anime-detail-body .detail-actions .detail-list-button:not(.is-saved) *,
+.anime-detail-body .detail-actions .detail-list-button:not(.is-saved) *::before {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+}
+
+
+/* Dark text for the white Apply Filters button on listing pages. */
+html body #applyFilters,
+html body #applyFilters * {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+}
+
+
+/* Dark text for the white primary buttons on About and the landing page. */
+html body .about-page .primary-action,
+html body .about-page .primary-action *,
+html body .about-page .primary-action *::before,
+html body .net-page .button,
+html body .net-page .button *,
+html body .net-page .button *::before {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+}
+
+
+/* Keep labels visible on the white sign-in and local account buttons. */
+html body #anilist-oauth-login,
+html body #mal-oauth-login,
+html body #local-account-submit {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+}
+
+
+/* Keep the white Discover watch button label and icon black. */
+html body #discoverWatch,
+html body #discoverWatch *,
+html body #discoverWatch::before,
+html body #discoverWatch::after {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+}
+
+
+/* Match the three manga destination icons to their supplied colors. */
+html body #homeMangaCosmic i {
+    color: #00c853 !important;
+    -webkit-text-fill-color: #00c853 !important;
+}
+html body #homeMangaCosmicH i {
+    color: #87cefa !important;
+    -webkit-text-fill-color: #87cefa !important;
+}
+html body #homeHentaiCosmic i {
+    color: #ff0000 !important;
+    -webkit-text-fill-color: #ff0000 !important;
+}

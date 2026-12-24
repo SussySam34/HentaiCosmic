@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Character profile and anime appearances on HentaiCosmic.">
+    <title>Character | HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="character.css">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+<body class="character-page">
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="HentaiCosmic home">Hentai<span>Cosmic</span></a>
+    </div>
+</header>
+
+<main class="character-main" id="characterMain">
+    <a class="character-back" href="search.html?mode=characters"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to character search</a>
+    <section class="character-profile" id="characterProfile" aria-live="polite" aria-busy="true">
+        <div class="character-loading" role="status" aria-label="Loading character profile">
+            <span class="schedule-spinner" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+    </section>
+
+    <section class="character-appearances" aria-labelledby="appearancesHeading">
+        <div class="character-appearances-heading">
+            <div>
+                <p class="character-kicker">ON SCREEN</p>
+                <h2 id="appearancesHeading">Hentai appearances</h2>
+            </div>
+            <span id="appearanceCount" role="status" aria-live="polite">Loading hentai…</span>
+        </div>
+        <div class="character-appearance-grid" id="appearanceGrid" aria-busy="true"></div>
+        <div class="character-pagination" id="appearancePagination" aria-label="Hentai appearance pages" hidden>
+            <button type="button" id="appearancePrevious" aria-label="Previous page" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <span id="appearancePageLabel">Page 1</span>
+            <button type="button" id="appearanceNext" aria-label="Next page" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <p class="character-empty" id="appearanceEmpty" hidden></p>
+    </section>
+</main>
+
+<footer class="site-footer"><div class="site-footer-inner">
+    <div class="site-footer-top">
+        <div class="site-footer-brand-block"><a class="site-footer-brand" href="index.html"><span>Hentai<span>Cosmic</span></span></a><p>Find your next favorite hentai and make it a good watch night.</p></div>
+        <a class="site-footer-join" href="index.html"><span>Back to HentaiCosmic</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="trending.html">Trending</a><a href="search.html">Search</a>
+    </nav>
+    <div class="site-footer-bottom"><span>© 2026 HentaiCosmic. All rights reserved.</span><span>Character details powered by AniList.</span></div>
+</div></footer>
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/character.js?v=20261215-hanimu"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+<script src="../site-footer.js"></script>
+</body>
+</html>

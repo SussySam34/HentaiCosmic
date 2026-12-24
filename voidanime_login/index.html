@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HentaiCosmic Login/Sign Up</title>
+    <link rel="stylesheet" href="style.css?v=20261220-no-footer-gap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="/site-text.css?v=20261224-local-account">
+</head>
+
+<body class="login-page">
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="../home/index.html">Home</a>
+            <a href="../voidanime_about/index.html">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    
+    <div class="background"></div>
+    <div class="container">
+        <div class="content">
+            <h2 class="logo"><img class="brand-saturn-icon" src="/assets/animecosmic-logo-transparent.png" width="28" height="28" alt="" aria-hidden="true">HentaiCosmic</h2>
+
+            <div class="text-sci">
+                <h2>Welcome!<br><span>To HentaiCosmic.</span></h2>
+
+                <p>Create an account to enjoy more features.</p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    
+        <div class="logreg-box">
+            <div class="form-box login">
+                <form id="local-account-form" action="#">
+                    <div class="auth-heading"><h2>Create Account</h2></div>
+                    <div class="mal-auth-copy">
+                        <p>Enter your name to save your account locally in this browser.</p>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon"><i class="bx bxs-user"></i></span>
+                        <input id="local-account-name" type="text" maxlength="40" autocomplete="name" required>
+                        <label for="local-account-name">Your Name</label>
+                    </div>
+                    <p id="local-account-status" class="mal-auth-status" role="status" aria-live="polite"></p>
+                    <button id="local-account-submit" type="submit" class="btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20261224-no-mal"></script>
+    <script src="../site-header.js?v=20261210-login-wallpaper"></script>
+
+    <script src="../site-footer.js"></script>
+</body>
+
+</html>

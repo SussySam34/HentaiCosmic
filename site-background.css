@@ -1,0 +1,31 @@
+/* Shared wallpaper backdrop for every public site page. */
+html:has(> body:not(.login-page)) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+html:has(> body:not(.login-page))::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: transparent;
+    background-image:
+        var(--site-background-image, url("/assets/animecosmic-space-background.jpg")) !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+body:not(.login-page) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* The SEO landing page shows the selected wallpaper at full brightness. */
+html:has(> body.net-page:not(.login-page))::before {
+    background-image:
+        var(--site-background-image, url("/assets/animecosmic-space-background.jpg")) !important;
+}

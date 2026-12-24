@@ -1,0 +1,8 @@
+{
+  "name": "hentai-cosmic-pages",
+  "private": true,
+  "scripts": {
+    "build": "node build-pages.mjs",
+    "pages:dev": "npm run build && npx wrangler pages dev dist"
+  }
+}

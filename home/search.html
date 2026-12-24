@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224-red-logo">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search anime, animation studios, and characters on HentaiCosmic.">
+    <title>Search | HentaiCosmic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="search.css?v=20261221-show-logo">
+    <link rel="stylesheet" href="../site-header.css?v=20261220-clear-sidebar-v3">
+    <link rel="stylesheet" href="../site-footer.css">
+    <link rel="stylesheet" href="../site-background.css?v=20261220-clear-bg-v4">
+    <link rel="stylesheet" href="/site-text.css?v=20261207-white-text">
+</head>
+<body class="search-page">
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="HentaiCosmic home">Hentai<span>Cosmic</span></a>
+    </div>
+</header>
+
+<main class="search-main" id="mainContent">
+    <section class="search-controls-panel" aria-label="Search controls">
+    <section class="search-heading-row" aria-labelledby="searchHeading">
+        <div>
+            <h1 id="searchHeading">Search</h1>
+            <p>Simple when you want it, extremely specific when you need it.</p>
+        </div>
+        <nav class="search-modes" aria-label="Search category">
+            <button type="button" data-search-mode="anime" aria-pressed="true"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Hentai</button>
+            <button type="button" data-search-mode="studios" aria-pressed="false"><i class="fa-solid fa-building" aria-hidden="true"></i> Studios</button>
+            <button type="button" data-search-mode="characters" aria-pressed="false"><i class="fa-regular fa-user" aria-hidden="true"></i> Characters</button>
+        </nav>
+    </section>
+
+    <form class="search-query-row" id="directorySearchForm" role="search">
+        <label class="visually-hidden" for="directoryQuery">Search hentai, studios, or characters</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="directoryQuery" type="search" autocomplete="off" placeholder="Search hentai by name...">
+        <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    </form>
+
+    <div class="search-filters" id="animeFilters" role="group" aria-label="Filter hentai results">
+        <label><span class="visually-hidden">Genre</span>
+            <select id="searchGenre" aria-label="Genre">
+                <option value="">Genres</option>
+                <option>Action</option>
+                <option>Adventure</option>
+                <option>Avant Garde</option>
+                <option>Boys Love</option>
+                <option>Comedy</option>
+                <option>Demons</option>
+                <option>Drama</option>
+                <option>Ecchi</option>
+                <option>Erotica</option>
+                <option>Fantasy</option>
+                <option>Game</option>
+                <option>Girls Love</option>
+                <option>Gourmet</option>
+                <option>Harem</option>
+                <option>Historical</option>
+                <option>Horror</option>
+                <option>Isekai</option>
+                <option>Kids</option>
+                <option>Magic</option>
+                <option>Martial Arts</option>
+                <option>Mecha</option>
+                <option>Military</option>
+                <option>Music</option>
+                <option>Mystery</option>
+                <option>Parody</option>
+                <option>Police</option>
+                <option>Psychological</option>
+                <option>Romance</option>
+                <option>Samurai</option>
+                <option>School</option>
+                <option>Sci-Fi</option>
+                <option>Seinen</option>
+                <option>Shoujo</option>
+                <option>Shounen</option>
+                <option>Slice of Life</option>
+                <option>Sports</option>
+                <option>Super Power</option>
+                <option>Supernatural</option>
+                <option>Suspense</option>
+                <option>Thriller</option>
+            </select>
+        </label>
+        <label><span class="visually-hidden">Format</span>
+            <select id="searchFormat" aria-label="Format">
+                <option value="">Formats</option>
+                <option value="TV">TV</option><option value="MOVIE">Movie</option><option value="OVA">OVA</option>
+                <option value="ONA">ONA</option><option value="SPECIAL">Special</option>
+            </select>
+        </label>
+        <label><span class="visually-hidden">Status</span>
+            <select id="searchStatus" aria-label="Status">
+                <option value="">Status</option>
+                <option value="RELEASING">Airing</option><option value="FINISHED">Finished</option>
+                <option value="NOT_YET_RELEASED">Upcoming</option><option value="HIATUS">Hiatus</option>
+            </select>
+        </label>
+        <label class="search-year-filter"><i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <span class="visually-hidden">Year</span><select id="searchYear" aria-label="Year"><option value="">Year</option></select>
+        </label>
+        <label><span class="visually-hidden">Sort results</span>
+            <select id="searchSort" aria-label="Sort results">
+                <option value="POPULARITY_DESC">Most Popular</option>
+                <option value="TRENDING_DESC">Trending</option><option value="SCORE_DESC">Highest Rated</option>
+                <option value="START_DATE_DESC">Newest</option><option value="START_DATE">Oldest</option>
+            </select>
+        </label>
+        <button class="search-reset" id="resetSearchFilters" type="button" aria-label="Reset filters" title="Reset filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset</span>
+        </button>
+    </div>
+
+    </section>
+
+    <section class="search-results-section" aria-label="Search results">
+        <div class="search-results-heading">
+            <p id="searchPageLabel" role="status" aria-live="polite">Hentai · Page 1</p>
+            <div class="search-pagination" aria-label="Search result pages">
+                <button type="button" id="searchPrevious" aria-label="Previous page" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" id="searchNext" aria-label="Next page" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <div class="search-results-grid anime-results-grid" id="searchResultsGrid" aria-live="polite" aria-busy="true"></div>
+        <p class="search-empty" id="searchEmpty" hidden></p>
+    </section>
+</main>
+
+<footer class="site-footer"><div class="site-footer-inner">
+    <div class="site-footer-top">
+        <div class="site-footer-brand-block"><a class="site-footer-brand" href="index.html"><span>Hentai<span>Cosmic</span></span></a><p>Find your next favorite hentai and make it a good watch night.</p></div>
+        <a class="site-footer-join" href="index.html"><span>Back to HentaiCosmic</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="trending.html">Trending</a><a href="explore.html">Explore</a>
+    </nav>
+    <div class="site-footer-bottom"><span>© 2026 HentaiCosmic. All rights reserved.</span><span>Search your next favorite.</span></div>
+</div></footer>
+
+<script src="js/api.js?v=20261224-playable-filter"></script>
+<script src="js/search.js?v=20261215-hanimu"></script>
+<script src="../site-header.js?v=20261208-logo-transparent"></script>
+<script src="../site-footer.js"></script>
+</body>
+</html>
