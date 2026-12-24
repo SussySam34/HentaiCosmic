@@ -1,4 +1,5 @@
 / /home/index.html 302
-/watch/* /watch.html 200
+/watch /videotest1/watch.html 200
+/watch/* /videotest1/watch.html 200
 /home/movies.html /home/index.html 301
 /home/upcoming.html /home/index.html 301
